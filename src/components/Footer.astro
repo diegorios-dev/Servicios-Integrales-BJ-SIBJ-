@@ -1,41 +1,58 @@
 ---
 import { siteConfig, url } from '../data/site';
+
+const footerLink = 'text-on-primary-container font-body-sm text-body-sm underline-offset-4 hover:underline hover:text-surface-container-lowest transition-colors';
+const footerHeading = 'font-technical-code text-technical-code uppercase tracking-wider text-secondary-fixed-dim mb-2 font-bold';
 ---
 
 <footer class="site-footer bg-primary relative">
-  <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin py-space-2xl w-full flex flex-col gap-space-xl">
-    
-    <!-- Top Row: Logo & Navigation Cluster -->
-    <div class="flex flex-col md:flex-row justify-between items-start gap-space-xl w-full">
-      <div class="flex flex-col gap-space-md max-w-lg">
-        <div class="flex items-center gap-3">
-          <img src={url('/assets/logo1.png')} alt="Logo de SIBJ" class="h-12 w-12 object-contain rounded-lg brightness-110" width="48" height="48" />
-          <span class="font-headline-md text-headline-md md:text-headline-lg font-extrabold text-surface-container-lowest tracking-tight">{siteConfig.name}</span>
-        </div>
-        <p class="font-body-sm text-body-sm text-on-primary-container leading-relaxed">
-          Servicios Integrales BJ. Mantenimiento técnico preventivo y correctivo, obras y climatización para empresas, comercios y particulares.
-        </p>
+  <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin pt-space-xl w-full flex flex-col gap-space-lg">
+
+    <!-- Fila principal: marca · servicios · contacto (columnas alineadas arriba) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-space-lg w-full">
+
+      <!-- Marca + ubicación -->
+      <div class="sm:col-span-2 lg:col-span-4 flex flex-col gap-2">
+        <a class="inline-flex items-center gap-3 self-start rounded-lg" href={url('/')} aria-label={`${siteConfig.name}, ir al inicio`}>
+          <img src={url('/assets/logo1.png')} alt="" aria-hidden="true" class="h-11 w-11 object-contain rounded-lg brightness-110" width="44" height="44" />
+          <span class="font-headline-md text-headline-md font-extrabold text-surface-container-lowest tracking-tight">{siteConfig.name}</span>
+        </a>
+        <span class="inline-flex items-center gap-1.5 font-technical-code text-technical-code text-xs text-on-primary-container">
+          <span class="material-symbols-outlined text-base text-secondary-fixed-dim" aria-hidden="true">location_on</span>
+          Neuquén, Argentina
+        </span>
       </div>
 
-      <nav class="flex flex-col gap-0.5 md:items-end md:text-right" aria-labelledby="footer-services-title">
-        <p id="footer-services-title" class="font-technical-code text-technical-code uppercase tracking-wider text-secondary-fixed-dim mb-2 font-bold">Servicios Principales</p>
-        <a class="text-on-primary-container font-body-sm text-body-sm underline-offset-4 hover:underline hover:text-surface-container-lowest transition-colors" href={url('/mantenimiento-edilicio-neuquen')}>Mantenimiento Edilicio</a>
-        <a class="text-on-primary-container font-body-sm text-body-sm underline-offset-4 hover:underline hover:text-surface-container-lowest transition-colors" href={url('/obras-trabajos-civiles-neuquen')}>Obras & Trabajos Civiles</a>
-        <a class="text-on-primary-container font-body-sm text-body-sm underline-offset-4 hover:underline hover:text-surface-container-lowest transition-colors" href={url('/climatizacion-refrigeracion-neuquen')}>Climatización & Refrigeración</a>
-        <a class="text-on-primary-container font-body-sm text-body-sm underline-offset-4 hover:underline hover:text-surface-container-lowest transition-colors" href={url('/electricidad-tableros-neuquen')}>Electricidad & Tableros</a>
+      <!-- Servicios -->
+      <nav class="lg:col-span-5" aria-labelledby="footer-services-title">
+        <p id="footer-services-title" class={footerHeading}>Servicios Principales</p>
+        <ul class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-x-6">
+          <li><a class={footerLink} href={url('/mantenimiento-edilicio-neuquen')}>Mantenimiento Edilicio</a></li>
+          <li><a class={footerLink} href={url('/obras-trabajos-civiles-neuquen')}>Obras & Trabajos Civiles</a></li>
+          <li><a class={footerLink} href={url('/climatizacion-refrigeracion-neuquen')}>Climatización & Refrigeración</a></li>
+          <li><a class={footerLink} href={url('/electricidad-tableros-neuquen')}>Electricidad & Tableros</a></li>
+        </ul>
       </nav>
+
+      <!-- Contacto -->
+      <div class="lg:col-span-3">
+        <p id="footer-contact-title" class={footerHeading}>Contacto</p>
+        <address class="not-italic flex flex-col" aria-labelledby="footer-contact-title">
+          <a class={`${footerLink} gap-2`} href={`tel:${siteConfig.telephoneRaw}`}>
+            <span class="material-symbols-outlined text-lg text-secondary-fixed-dim" aria-hidden="true">call</span>
+            {siteConfig.telephoneDisplay}
+          </a>
+          <a class={`${footerLink} gap-2 break-all`} href={`mailto:${siteConfig.email}`}>
+            <span class="material-symbols-outlined text-lg text-secondary-fixed-dim" aria-hidden="true">mail</span>
+            {siteConfig.email}
+          </a>
+        </address>
+      </div>
     </div>
 
-    <address class="not-italic flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-8 gap-y-0 border-t border-white/10 pt-space-md text-on-primary-container font-body-sm text-body-sm">
-      <a class="underline-offset-4 hover:underline hover:text-surface-container-lowest transition-colors" href="tel:+5492995064187">{siteConfig.telephoneDisplay}</a>
-      <a class="underline-offset-4 hover:underline hover:text-surface-container-lowest transition-colors" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-      <span class="inline-flex min-h-11 items-center">{siteConfig.city}, Río Negro</span>
-    </address>
-
-    <!-- Separation & Copyright text -->
-    <div class="pt-space-md border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <p class="font-body-sm text-body-sm text-on-primary-container/90 max-w-3xl">© 2026 Servicios Integrales BJ. Todos los derechos reservados. Mantenimiento técnico para empresas, comercios y particulares.</p>
-      <span class="font-technical-code text-technical-code text-on-primary-container text-xs">Neuquén, Argentina</span>
+    <!-- Copyright -->
+    <div class="footer-bottom pt-space-md border-t border-white/10">
+      <p class="font-body-sm text-xs text-on-primary-container/90">© 2026 Servicios Integrales BJ. Todos los derechos reservados. Mantenimiento técnico para empresas, comercios y particulares.</p>
     </div>
 
   </div>

@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import CtaBanner from '../components/CtaBanner.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -20,10 +22,7 @@ const steps = [
 
 const faqs = [
   ['¿Cómo se coordina una visita?', 'Podés contactarnos por WhatsApp para compartir el requerimiento, los datos del equipamiento y coordinar una visita en Neuquén.'],
-  ['¿Qué incluye el relevamiento técnico?', 'Inspeccionamos el equipo, tomamos parámetros operativos y confeccionamos la cotización.'],
-  ['¿Qué tipos de equipos atienden?', 'Atendemos equipos de aire acondicionado, cámaras y precámaras de frío, condensadoras y evaporadoras.'],
   ['¿Cuál es la diferencia entre mantenimiento preventivo y correctivo?', 'El mantenimiento preventivo se realiza de forma programada para conservar el funcionamiento del equipo; el correctivo aborda fallas que requieren diagnóstico y reparación.'],
-  ['¿Realizan detección de fugas y carga de gas refrigerante?', 'Sí, realizamos detección y reparación de fugas y carga de gas refrigerante según las necesidades del equipo.'],
 ];
 
 ---
@@ -53,38 +52,39 @@ const faqs = [
     </div>
   </nav>
 
-  <section class="clima-hero relative bg-surface py-10 md:py-14 lg:py-16 border-b border-outline-variant/60" aria-labelledby="clima-hero-title">
+  <section class="py-10 lg:py-14 bg-surface-container-lowest border-b border-outline-variant/60" aria-labelledby="clima-hero-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <div class="md:col-span-6 flex flex-col items-start gap-5">
-          <span class="hero-eyebrow"><span class="material-symbols-outlined" aria-hidden="true">ac_unit</span>Climatización y Refrigeración</span>
-          <h1 id="clima-hero-title" class="font-headline-lg text-headline-xl-mobile md:text-headline-lg text-primary font-extrabold tracking-tight">Climatización y refrigeración para empresas, comercios y particulares <span class="text-accent">en Neuquén</span></h1>
-          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Aire acondicionado, cámaras y precámaras de frío, mantenimiento y reparación de fallas para empresas, comercios y particulares.</p>
-          <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <a class="cta-button-whatsapp bg-secondary-container hover-accent-cta text-on-secondary px-6 py-3.5 rounded-lg font-label-md text-label-md flex items-center justify-center gap-3 shadow-md hover:shadow-lg transition-all active:scale-95" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén')} target="_blank" rel="noopener noreferrer">
-              <img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-5 h-5 object-contain" width="20" height="20" />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-6 flex flex-col items-start gap-4">
+          <h1 id="clima-hero-title" class="text-4xl lg:text-5xl font-display-lg font-bold text-primary tracking-tight leading-tight">Climatización y refrigeración <span class="text-accent">en Neuquén</span></h1>
+          <p class="text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Aire acondicionado y frío comercial: diagnóstico, mantenimiento y reparación.</p>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
+            <a class="cta-button-whatsapp bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-md flex items-center justify-center gap-3 transition-all shadow-sm" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén')} target="_blank" rel="noopener noreferrer">
+              <img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" />
               <span>Pedir presupuesto por WhatsApp</span>
             </a>
-            <a class="bg-surface-container-lowest border border-outline-variant hover:border-primary text-primary px-5 py-3.5 rounded-lg font-label-md text-label-md text-center transition-colors" href="tel:+5492995064187">Llamar: +54 9 299 506-4187</a>
+            <a class="bg-surface-container-lowest border border-outline hover:border-primary hover:bg-surface-container-low transition-colors text-primary px-5 py-3 rounded-lg font-label-md flex items-center justify-center gap-2" href="tel:+5492995064187">Llamar: +54 9 299 506-4187</a>
           </div>
-          <div class="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-outline-variant/40">
-            <div class="flex items-center gap-2.5 p-2.5 bg-surface-container-lowest rounded-lg border border-outline-variant/60"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">business</span><span class="font-label-md text-xs text-on-surface">Atención a empresas, comercios y particulares</span></div>
-            <div class="flex items-center gap-2.5 p-2.5 bg-surface-container-lowest rounded-lg border border-outline-variant/60"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">location_on</span><span class="font-label-md text-xs text-on-surface">Cobertura en Neuquén y Río Negro</span></div>
-            <div class="flex items-center gap-2.5 p-2.5 bg-surface-container-lowest rounded-lg border border-outline-variant/60"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">shield</span><span class="font-label-md text-xs text-on-surface">Normas de seguridad</span></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full border border-outline-variant/60 bg-surface-container px-3 py-1 text-label-sm text-primary">Aire acondicionado</span>
+            <span class="rounded-full border border-outline-variant/60 bg-surface-container px-3 py-1 text-label-sm text-primary">Cámaras de frío</span>
+            <span class="rounded-full border border-outline-variant/60 bg-surface-container px-3 py-1 text-label-sm text-primary">Diagnóstico técnico</span>
           </div>
         </div>
-        <div class="md:col-span-6">
-          <div class="relative rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-lg">
-            <img src={url('/assets/climatizacion.png')} alt="Técnico de SIBJ realizando mantenimiento en sistemas de climatización" class="w-full h-[320px] sm:h-[420px] md:h-[500px] object-cover object-center" width="800" height="560" fetchpriority="high" />
+        <div class="lg:col-span-6">
+          <div class="relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container shadow-sm">
+            <img src={url('/assets/climatizacion.png')} alt="Técnico de SIBJ realizando mantenimiento en sistemas de climatización" class="w-full h-[360px] sm:h-[400px] lg:h-[400px] object-cover object-center" width="800" height="560" fetchpriority="high" />
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <SectionDivider />
+
   <section class="py-16 md:py-20 bg-surface-container-lowest" aria-labelledby="clima-services-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
-      <div class="max-w-3xl mb-12"><p class="font-label-sm uppercase tracking-wider text-secondary font-bold">Servicios Especializados</p><h2 id="clima-services-title" class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold mt-1">Climatización y refrigeración</h2><p class="font-body-md text-body-md text-on-surface-variant mt-2">Servicios para empresas, comercios y particulares en Neuquén.</p></div>
+      <div class="max-w-3xl mb-10"><p class="font-label-sm uppercase tracking-wider text-secondary font-bold">Soluciones</p><h2 id="clima-services-title" class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold mt-1">Del diagnóstico al mantenimiento</h2></div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {services.map(([icon, title, description, label]) => (
           <div class="bg-surface rounded-xl border border-outline-variant/80 p-6 flex flex-col justify-between hover:border-outline hover:shadow-md transition-all">
@@ -96,11 +96,15 @@ const faqs = [
     </div>
   </section>
 
-  <section class="py-16 md:py-20 bg-surface border-y border-outline-variant/60" aria-labelledby="clima-process-title">
+  <section
+    class="clima-process py-16 md:py-20 border-y border-outline-variant/60"
+    style={`background-image: linear-gradient(rgb(249 249 255 / 90%), rgb(240 243 255 / 92%)), url('${url('/assets/cortador_secciones.webp')}');`}
+    aria-labelledby="clima-process-title"
+  >
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
-      <div class="max-w-3xl mb-12"><p class="font-label-sm uppercase tracking-wider text-secondary font-bold">Proceso Operativo</p><h2 id="clima-process-title" class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold mt-1">Cómo trabajamos</h2><p class="font-body-md text-body-md text-on-surface-variant mt-2">Un esquema simple, ordenado y transparente desde el primer contacto hasta el cierre.</p></div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {steps.map(([number, title, description]) => <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant"><span class="text-4xl font-headline-lg font-extrabold text-secondary/30 mb-2 block">{number}</span><h3 class="font-label-md text-label-md text-primary mb-2">{title}</h3><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{description}</p></div>)}
+      <div class="max-w-3xl mb-10"><p class="font-label-sm uppercase tracking-wider text-secondary font-bold">Sin vueltas</p><h2 id="clima-process-title" class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold mt-1">Así resolvemos</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {steps.map(([number, title, description]) => <div class="bg-surface-container-lowest/95 p-5 rounded-xl border border-outline-variant shadow-sm"><span class="text-3xl font-headline-lg font-extrabold text-secondary/50 mb-2 block">{number}</span><h3 class="font-label-md text-label-md text-primary mb-2">{title}</h3><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{description}</p></div>)}
       </div>
     </div>
   </section>
@@ -113,7 +117,7 @@ const faqs = [
     <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <p class="font-label-sm uppercase tracking-wider text-secondary font-bold">Preguntas frecuentes</p>
-        <h2 id="clima-faq-title" class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold mt-1">Preguntas frecuentes sobre climatización</h2>
+        <h2 id="clima-faq-title" class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold mt-1">Dudas frecuentes</h2>
       </div>
       <div class="space-y-4">
         {faqs.map(([question, answer]) => (
@@ -129,25 +133,26 @@ const faqs = [
     </div>
   </section>
 
-  <section class="py-12 accent-cta border-b border-outline-variant/60" aria-labelledby="clima-related-title">
-    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
-      <h2 id="clima-related-title" class="font-headline-lg text-headline-md text-primary font-bold text-white">Otros servicios para tu empresa, comercio o vivienda</h2>
-      <p class="font-body-md text-body-md text-on-surface-variant mt-2 text-white leading-relaxed">
-        Para complementar el mantenimiento, también podés consultar nuestros servicios de
-        <a class="text-white font-bold underline underline-offset-2" href={url('/mantenimiento-edilicio-neuquen')}> Mantenimiento Edilicio </a>,
-        <a class="text-white font-bold underline underline-offset-2" href={url('/obras-trabajos-civiles-neuquen')}> Obras y Trabajos Civiles </a>
-        y
-        <a class="text-white font-bold underline underline-offset-2" href={url('/electricidad-tableros-neuquen')}> Electricidad y Tableros </a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="cta-v-frost py-16 md:py-20 text-primary" aria-labelledby="clima-contact-title">
-    <div class="relative max-w-7xl mx-auto px-margin-mobile md:px-margin text-center">
-      <h2 id="clima-contact-title" class="font-headline-lg text-headline-md md:text-headline-lg font-bold text-surface-container-lowest mb-3">¿Necesitás asistencia técnica ahora?</h2>
-      <p class="font-body-lg text-body-lg text-on-primary-container max-w-2xl mx-auto mb-8">Contactá con nuestro equipo en Neuquén para coordinar un relevamiento o solicitar cotización.</p>
-      <a class="cta-button-whatsapp inline-flex items-center justify-center gap-3 bg-secondary-container text-on-secondary px-6 py-3.5 rounded-lg font-label-md text-label-md font-bold" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén')} target="_blank" rel="noopener noreferrer"><img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" />Solicitar presupuesto</a>
-    </div>
-  </section>
+  <CtaBanner
+    idPrefix="clima"
+    sectionId="contacto"
+    description="Contactá con nuestro equipo en Neuquén para coordinar un relevamiento o solicitar cotización."
+    whatsappMessage="Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén"
+    whatsappLabel="Solicitar presupuesto"
+  />
   </div>
 </Layout>
+
+<style>
+  .clima-process {
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+  }
+
+  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+    .clima-process {
+      background-attachment: scroll;
+    }
+  }
+</style>

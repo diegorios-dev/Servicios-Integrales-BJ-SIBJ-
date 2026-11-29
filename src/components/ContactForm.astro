@@ -1,0 +1,134 @@
+---
+import { siteConfig } from '../data/site';
+
+// Envío vía FormSubmit (sin backend propio): el mensaje llega por email a siteConfig.email.
+// Con JS se envía por fetch sin salir de la página; sin JS, el form hace POST normal y vuelve al sitio.
+const formEndpoint = `https://formsubmit.co/${siteConfig.email}`;
+const ajaxEndpoint = `https://formsubmit.co/ajax/${siteConfig.email}`;
+const returnUrl = `${siteConfig.url}/?enviado=1#contacto`;
+const serviceOptions = [...siteConfig.serviceCatalog, 'Otra consulta'];
+---
+
+<form
+  class="contact-form flex h-full flex-col gap-4 rounded-2xl border border-outline-variant/60 bg-surface-container-lowest p-6 sm:p-8 shadow-sm"
+  action={formEndpoint}
+  method="POST"
+  data-contact-form
+  data-endpoint={ajaxEndpoint}
+  aria-labelledby="contact-form-title"
+  novalidate
+>
+  <div>
+    <h3 id="contact-form-title" class="font-headline-sm text-headline-sm text-primary">Envianos tu consulta</h3>
+    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Completá el formulario y te respondemos por email a la brevedad.</p>
+  </div>
+
+  <!-- Campos de configuración de FormSubmit -->
+  <input type="hidden" name="_subject" value="Nueva consulta desde la web SIBJ" />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_next" value={returnUrl} />
+  <!-- Honeypot anti-spam: invisible para personas -->
+  <div class="contact-form-honey" aria-hidden="true">
+    <label>No completar <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="contact-field">
+      <label for="cf-nombre">Nombre <span aria-hidden="true">*</span></label>
+      <input id="cf-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" />
+    </div>
+    <div class="contact-field">
+      <label for="cf-telefono">Teléfono <span class="contact-field-optional">(opcional)</span></label>
+      <input id="cf-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" />
+    </div>
+  </div>
+
+  <div class="contact-field">
+    <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" />
+  </div>
+
+  <div class="contact-field">
+    <label for="cf-servicio">Servicio de interés</label>
+    <select id="cf-servicio" name="servicio">
+      {serviceOptions.map((option) => <option value={option}>{option}</option>)}
+    </select>
+  </div>
+
+  <div class="contact-field">
+    <label for="cf-mensaje">Consulta <span aria-hidden="true">*</span></label>
+    <textarea id="cf-mensaje" name="mensaje" rows="4" required minlength="10" maxlength="2000" placeholder="Contanos qué necesitás, dónde y cuándo."></textarea>
+  </div>
+
+  <button type="submit" class="contact-form-submit cta-button inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-bold">
+    <span class="material-symbols-outlined text-xl" aria-hidden="true">mail</span>
+    <span data-submit-label>Enviar consulta</span>
+  </button>
+
+  <p class="contact-form-status font-body-sm text-sm" data-form-status role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  type VercelAnalytics = (event: 'event', payload: { name: string; data?: Record<string, string> }) => void;
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const label = form.querySelector<HTMLElement>('[data-submit-label]');
+    const endpoint = form.dataset.endpoint;
+    if (!status || !button || !label || !endpoint) return;
+
+    const setStatus = (message: string, state: 'ok' | 'error' | '') => {
+      status.textContent = message;
+      status.dataset.state = state;
+    };
+
+    // Si se llegó por el envío sin JS (redirect de FormSubmit), se confirma el envío.
+    if (new URLSearchParams(window.location.search).get('enviado') === '1') {
+      setStatus('¡Gracias! Recibimos tu consulta y te vamos a responder a la brevedad.', 'ok');
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      setStatus('', '');
+
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector<HTMLElement>(':invalid:not(fieldset)');
+        form.classList.add('was-validated');
+        setStatus('Revisá los campos marcados: nombre, email válido y una consulta de al menos 10 caracteres.', 'error');
+        firstInvalid?.focus();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (data._honey) return; // bot
+
+      button.disabled = true;
+      label.textContent = 'Enviando…';
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || 'Error de envío');
+
+        form.reset();
+        form.classList.remove('was-validated');
+        setStatus('¡Gracias! Recibimos tu consulta y te vamos a responder a la brevedad.', 'ok');
+        (window as unknown as { va?: VercelAnalytics }).va?.('event', {
+          name: 'Formulario',
+          data: { pagina: window.location.pathname, ubicacion: 'contacto' },
+        });
+      } catch {
+        setStatus('No pudimos enviar la consulta. Probá de nuevo en unos minutos o escribinos por WhatsApp.', 'error');
+      } finally {
+        button.disabled = false;
+        label.textContent = 'Enviar consulta';
+      }
+    });
+  });
+</script>

@@ -1,12 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import ServiceCard from '../components/ServiceCard.astro';
 import PillarCard from '../components/PillarCard.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
 import ContactSection from '../components/ContactSection.astro'
-import CtaBanner from '../components/CtaBanner.astro';
-import TrustSection from '../components/TrustSection.astro';
+import SectionDivider from '../components/SectionDivider.astro';
 import { servicesData, pillarsData, testimonialsData } from '../data/services';
 ---
 
@@ -21,79 +19,32 @@ import { servicesData, pillarsData, testimonialsData } from '../data/services';
   ogImageHeight={1239}
   pageClass="home-page"
 >
-  <Hero />
-
-  <!-- SERVICIOS SECTION -->
-  <section class="py-space-2xl bg-surface-bright border-y border-outline-variant/20" id="servicios" aria-labelledby="services-title">
-    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
-      <!-- Section Header -->
-      <div class="section-intro flex flex-col md:flex-row md:items-end justify-between mb-space-xl border-b border-outline-variant/40 pb-space-lg">
-        <div class="max-w-2xl">
-          <p class="font-technical-code text-technical-code text-secondary-container font-extrabold uppercase tracking-wider block mb-2">
-            Módulos Especializados
-          </p>
-          <h2 id="services-title" class="font-headline-xl text-headline-xl text-primary">
-            Mantenimiento de locales comerciales y empresas en Neuquén y Río Negro
-          </h2>
-          <p class="font-body-md text-body-md text-on-surface-variant mt-3">
-            Mantenimiento edilicio, obras civiles y reformas, además de climatización y electricidad, en Neuquén y Río Negro.
-          </p>
-        </div>
-      </div>
-
-      <!-- Services Cards Grid: Restaurados los 4 servicios solicitados -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
-        {servicesData.map((service, index) => (
-          <ServiceCard 
-            titulo={service.title}
-            etiqueta={service.tag}
-            icono={service.icon}
-            descripcion={service.description}
-            items={service.items}
-            href={service.href}
-            badge={index < 2 ? "Servicio principal" : undefined}
-          />
+  <!-- HERO ÚNICO: propuesta de valor + accesos directos a los 4 servicios, todo en un solo bloque -->
+  <Hero>
+    <nav class="hero-services mt-space-lg" id="servicios" aria-label="Servicios">
+      <ul class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3">
+        {servicesData.map((service) => (
+          <li>
+            <a class="hero-service-link reveal group" href={service.href}>
+              <span class="icon-tile inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" aria-hidden="true">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">{service.icon}</span>
+              </span>
+              <span class="hero-service-title">{service.title}</span>
+              <span class="material-symbols-outlined hero-service-arrow" aria-hidden="true">arrow_forward</span>
+            </a>
+          </li>
         ))}
-      </div>
-    </div>
-  </section>
+      </ul>
+    </nav>
+  </Hero>
 
-  <!-- POR QUÉ ELEGIRNOS SECTION -->
-  <section class="py-space-2xl bg-surface-container-low border-y border-outline-variant/30" id="nosotros" aria-labelledby="about-title">
-    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
-      <!-- Section Intro -->
-      <div class="section-intro max-w-3xl mb-space-xl">
-        <p class="font-technical-code text-technical-code text-secondary-container font-extrabold uppercase tracking-wider block mb-2">
-          Propuesta de valor
-        </p>
-        <h2 id="about-title" class="font-headline-xl text-headline-xl text-primary">
-          Soluciones para empresas, comercios y particulares
-        </h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mt-3">
-          Un solo interlocutor para coordinar mantenimiento y trabajos necesarios en Neuquén.
-        </p>
-      </div>
+  <SectionDivider />
 
-      <!-- Pilares en Cuadrícula -->
-      <div class="grid grid-cols-1 gap-space-lg md:grid-cols-3">
-        {pillarsData.map((pillar) => (
-          <PillarCard 
-            icono={pillar.icon}
-            titulo={pillar.title}
-            texto={pillar.text}
-            etiqueta={pillar.number}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <TrustSection />
 
   <!-- TESTIMONIOS SECTION (Independiente y sin duplicación en servicios) -->
-  <section class="bg-surface-bright border-y border-outline-variant/20 py-space-2xl" aria-labelledby="testimonials-title">
+  <section class="bg-surface-bright border-b border-outline-variant/20 py-space-2xl" aria-labelledby="testimonials-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin text-center">
-      <div class="section-intro max-w-3xl mb-space-xl text-center mx-auto">
+      <div class="section-intro max-w-3xl mb-space-lg text-center mx-auto">
         <p class="font-technical-code text-technical-code text-secondary-container font-extrabold uppercase tracking-wider block mb-2">Casos de Éxito y Testimonios</p>
         <h2 id="testimonials-title" class="font-headline-xl text-headline-xl text-primary">Testimonios de Clientes</h2>
         <p class="font-body-md text-body-md text-on-surface-variant mt-3">Empresas y organizaciones que confían en nuestras soluciones técnicas para garantizar la continuidad operativa de sus instalaciones.</p>
@@ -115,11 +66,9 @@ import { servicesData, pillarsData, testimonialsData } from '../data/services';
     </div>
   </section>
 
+  <SectionDivider />
+
   <ContactSection />
 
-  <!-- CTA BANNER -->
-  <CtaBanner />
-
-  <!-- SECCIÓN CONTACTO & COTIZACIÓN -->
-
+  <!-- CTA BANNER (acoplado al bloque de contacto) -->
 </Layout>

@@ -15,14 +15,14 @@ const QuoteTag = esTrabajo ? 'div' : 'blockquote';
 ---
 
 <article class="ui-card testimonial-card reveal group bg-surface-container-lowest border border-outline-variant/60 rounded-2xl overflow-hidden flex flex-col justify-between">
-  <div class="relative h-56 sm:h-64 w-full overflow-hidden bg-surface-container-low">
+  <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-surface-container-low">
     <img src={imagen} alt={imagenAlt} class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]" width="800" height="520" loading="lazy" decoding="async" />
     <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-primary/45 to-transparent" aria-hidden="true"></div>
     <div class="absolute top-4 left-4">
       <span class="font-technical-code text-xs px-3 py-1.5 rounded-full border border-white/20 bg-primary-container/95 text-white font-bold shadow-lg">{rubro}</span>
     </div>
   </div>
-  <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-5">
+  <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
     <QuoteTag class="m-0">
       <p class:list={["testimonial-quote font-body-md text-body-md text-on-surface leading-relaxed", { italic: !esTrabajo }]}>{texto}</p>
     </QuoteTag>

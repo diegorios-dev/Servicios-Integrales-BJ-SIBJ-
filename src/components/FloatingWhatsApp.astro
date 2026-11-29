@@ -1,16 +1,63 @@
 ---
-import { getWhatsAppLink, url } from '../data/site';
+import { siteConfig, getWhatsAppLink, url } from '../data/site';
 ---
 
-<a class="floating-call md:hidden" href="tel:+5492995064187" aria-label="Llamar a SIBJ">
-  <span class="material-symbols-outlined text-2xl" aria-hidden="true">call</span>
-</a>
-<a
-  class="floating-whatsapp"
-  href={getWhatsAppLink("Hola SIBJ, quisiera solicitar asistencia técnica")}
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Solicitar asistencia técnica por WhatsApp"
->
-  <img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" width="28" height="28" />
-</a>
+<!--
+  Botón de contacto flotante único (mobile y desktop): al tocarlo despliega WhatsApp y Teléfono.
+  Sin JS las opciones quedan visibles siempre (ver .js en global.css).
+-->
+<div class="fab-dial" data-fab-dial>
+  <ul class="fab-dial-menu" id="fab-dial-menu" aria-label="Opciones de contacto">
+    <li>
+      <a
+        class="fab-dial-item floating-whatsapp"
+        href={getWhatsAppLink("Hola SIBJ, quisiera solicitar asistencia técnica")}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Solicitar asistencia técnica por WhatsApp"
+      >
+        <span class="fab-dial-label" aria-hidden="true">WhatsApp</span>
+        <span class="fab-dial-circle"><img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" width="26" height="26" /></span>
+      </a>
+    </li>
+    <li>
+      <a class="fab-dial-item floating-call" href={`tel:${siteConfig.telephoneRaw}`} aria-label={`Llamar a SIBJ al ${siteConfig.telephoneDisplay}`}>
+        <span class="fab-dial-label" aria-hidden="true">Llamar</span>
+        <span class="fab-dial-circle"><span class="material-symbols-outlined text-2xl" aria-hidden="true">call</span></span>
+      </a>
+    </li>
+  </ul>
+
+  <button class="fab-dial-toggle" type="button" aria-expanded="false" aria-controls="fab-dial-menu" aria-label="Abrir opciones de contacto" data-fab-toggle>
+    <span class="material-symbols-outlined fab-dial-icon-open" aria-hidden="true">chat</span>
+    <span class="material-symbols-outlined fab-dial-icon-close" aria-hidden="true">close</span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-fab-dial]').forEach((dial) => {
+    const toggle = dial.querySelector<HTMLButtonElement>('[data-fab-toggle]');
+    if (!toggle) return;
+
+    const setOpen = (open: boolean) => {
+      dial.dataset.open = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar opciones de contacto' : 'Abrir opciones de contacto');
+    };
+
+    setOpen(false);
+    toggle.addEventListener('click', () => setOpen(dial.dataset.open !== 'true'));
+
+    // Cerrar al elegir una opción, al tocar fuera o con Escape (devolviendo el foco al botón).
+    dial.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', (event) => {
+      if (dial.dataset.open === 'true' && !dial.contains(event.target as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && dial.dataset.open === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  });
+</script>

@@ -40,7 +40,7 @@ const isTestimonialCard = Boolean(image);
 ) : (
   <article class:list={["reveal group flex h-full flex-col justify-between rounded-2xl border bg-surface-container-lowest p-6 shadow-sm sm:p-7", badge ? "service-card service-card--featured border-secondary-container/40" : "service-card border-outline-variant/60"]}>
     <div>
-      <div class="mb-6 flex items-center justify-between gap-4">
+      <div class="mb-4 flex items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2">
           <span class="font-technical-code text-technical-code rounded-full border border-outline-variant/50 bg-surface-container-low px-3 py-1 text-on-surface-variant font-bold">{etiqueta}</span>
           {badge && <span class="font-technical-code text-technical-code rounded-full bg-secondary-container px-3 py-1 text-on-secondary font-bold">{badge}</span>}
@@ -52,8 +52,8 @@ const isTestimonialCard = Boolean(image);
       <h3 class="font-headline-md text-headline-md mb-3 text-primary text-balance">
         {titulo}
       </h3>
-      <p class="font-body-sm text-body-sm mb-6 max-w-prose leading-relaxed text-on-surface-variant">{descripcion}</p>
-      <ul class="mb-7 space-y-2.5">
+      <p class="font-body-sm text-body-sm mb-5 max-w-prose leading-relaxed text-on-surface-variant">{descripcion}</p>
+      <ul class="mb-5 space-y-2">
         {items.map((item) => (
           <li class="flex items-start gap-2.5">
             <span class="material-symbols-outlined mt-0.5 shrink-0 text-lg text-secondary-container" aria-hidden="true">check_circle</span>

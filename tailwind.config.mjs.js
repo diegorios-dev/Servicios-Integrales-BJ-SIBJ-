@@ -69,7 +69,7 @@ export default {
         "space-xl": "2.5rem",
         "space-md": "1rem",
         "gutter-mobile": "1rem",
-        "space-2xl": "clamp(3.5rem, 7vw, 5.5rem)"
+        "space-2xl": "clamp(2.5rem, 5vw, 4rem)"
       },
       fontFamily: {
         "label-md": ["Hanken Grotesk", "sans-serif"],

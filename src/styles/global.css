@@ -32,29 +32,6 @@ html {
   scroll-behavior: smooth;
 }
 
-.floating-call {
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.25rem);
-  z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 2px solid #ffffff;
-  border-radius: 9999px;
-  background: #0f4c81;
-  color: #ffffff;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
-  transition: background-color 150ms ease, transform 150ms ease;
-}
-
-.floating-call:hover {
-  background: #0b385f;
-  transform: translateY(-2px);
-}
-
 body {
   min-width: 20rem;
   font-family: 'Manrope', sans-serif;
@@ -154,12 +131,12 @@ body {
   }
 
   .home-page #inicio {
-    padding-top: 2rem;
-    padding-bottom: 2.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
   }
 
   .home-page #inicio > div > div {
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .home-page #inicio h1 {
@@ -201,11 +178,6 @@ body {
 
   .home-page #inicio .hero-reveal:has(+ h1) + h1 + p {
     max-width: 30rem;
-  }
-
-  .home-page #inicio picture img {
-    height: 18rem !important;
-    object-position: center;
   }
 
   .home-page #inicio .grid.grid-cols-2 {
@@ -387,8 +359,8 @@ header.is-scrolled::after {
 
 @keyframes floating-whatsapp-attention {
   0%, 70%, 100% { box-shadow: 0 8px 24px rgb(0 0 0 / 25%); }
-  78% { box-shadow: 0 8px 24px rgb(0 0 0 / 25%), 0 0 0 8px rgb(21 128 61 / 18%); }
-  86% { box-shadow: 0 8px 24px rgb(0 0 0 / 25%), 0 0 0 14px rgb(21 128 61 / 0%); }
+  78% { box-shadow: 0 8px 24px rgb(0 0 0 / 25%), 0 0 0 8px rgb(167 58 0 / 20%); }
+  86% { box-shadow: 0 8px 24px rgb(0 0 0 / 25%), 0 0 0 14px rgb(167 58 0 / 0%); }
 }
 
 details > summary .material-symbols-outlined {
@@ -496,13 +468,6 @@ details[open] > :not(summary) {
     letter-spacing: -0.035em;
   }
 
-  .clima-hero h1 {
-    max-width: 22ch;
-  }
-
-  .clima-hero img {
-    display: block;
-  }
 
   .service-page h2,
   .service-page h3,
@@ -538,7 +503,7 @@ details[open] > :not(summary) {
   .service-page summary,
   .cta-button,
   .cta-button-whatsapp,
-  .floating-whatsapp,
+  .fab-dial-toggle,
   footer a,
   header a,
   header button {
@@ -787,8 +752,8 @@ details[open] > :not(summary) {
 
   .cta-button-whatsapp:focus-visible,
   .cta-button:focus-visible,
-  .floating-whatsapp:focus-visible,
-  .floating-call:focus-visible {
+  .fab-dial-item:focus-visible,
+  .fab-dial-toggle:focus-visible {
     outline: 3px solid #facc15;
     outline-offset: 3px;
   }
@@ -799,23 +764,6 @@ details[open] > :not(summary) {
 
   .cta-button-whatsapp:hover {
     box-shadow: 0 0.75rem 1.25rem rgb(21 128 61 / 28%);
-  }
-
-  .floating-whatsapp {
-    position: fixed;
-    right: max(1rem, env(safe-area-inset-right));
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    z-index: 60;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    border: 2px solid #ffffff;
-    border-radius: 9999px;
-    background: #15803d;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
-    transition: background-color 150ms ease, transform 150ms ease;
   }
 
   .service-page nav a,
@@ -833,11 +781,6 @@ details[open] > :not(summary) {
     min-height: 2.75rem;
     display: inline-flex;
     align-items: center;
-  }
-
-  .floating-whatsapp:hover {
-    background: #166534;
-    transform: translateY(-2px);
   }
 
   .coverage-map {
@@ -907,11 +850,6 @@ details[open] > :not(summary) {
   .coverage-point-anelo { top: 22%; right: 10%; }
 
   @media (max-width: 640px) {
-    .clima-hero {
-      padding-top: 2.5rem;
-      padding-bottom: 2.5rem;
-    }
-
     .service-page h1,
     #hero-title {
       max-width: 100%;
@@ -946,7 +884,7 @@ details[open] > :not(summary) {
       transition-timing-function: ease-out;
     }
 
-    .floating-whatsapp {
+    .fab-dial:not([data-open="true"]) .fab-dial-toggle {
       animation: floating-whatsapp-attention 7s ease-in-out 2s infinite;
     }
   }
@@ -1233,42 +1171,152 @@ details[open] > :not(summary) {
   box-shadow: 0 1rem 2rem rgb(0 9 25 / 25%);
 }
 
-/* ---- Botones flotantes ---- */
-.floating-whatsapp,
-.floating-call {
+/* ---- Botón de contacto flotante (speed dial: WhatsApp + Teléfono) ---- */
+.fab-dial {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: var(--fab-offset);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--fab-gap);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.fab-dial-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--fab-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fab-dial-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  text-decoration: none;
+}
+
+.fab-dial-circle,
+.fab-dial-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: var(--fab-size);
   height: var(--fab-size);
-  bottom: var(--fab-offset);
-  border-width: 2px;
-  box-shadow: 0 4px 12px -2px rgb(0 9 25 / 20%);
+  border: 2px solid #ffffff;
+  border-radius: 9999px;
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgb(0 9 25 / 25%);
   transition:
     transform var(--dur-fast) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out),
-    opacity var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out);
 }
 
-.floating-call {
-  bottom: calc(var(--fab-offset) + var(--fab-size) + var(--fab-gap));
+.fab-dial-item .fab-dial-circle {
+  width: calc(var(--fab-size) - 0.25rem);
+  height: calc(var(--fab-size) - 0.25rem);
 }
 
-.floating-whatsapp:hover,
-.floating-call:hover {
-  box-shadow: 0 6px 16px -4px rgb(0 9 25 / 22%);
+.floating-whatsapp .fab-dial-circle { background: #15803d; }
+.floating-whatsapp:hover .fab-dial-circle { background: #166534; }
+.floating-call .fab-dial-circle { background: #0f4c81; }
+.floating-call:hover .fab-dial-circle { background: #0b385f; }
+
+/* Etiqueta tipo "chip" a la izquierda de cada opción */
+.fab-dial-label {
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #0f2137;
+  color: #ffffff;
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px -2px rgb(0 9 25 / 25%);
+}
+
+/* Botón principal: naranja de marca (blanco sobre #a73a00 ≈ 6.5:1) */
+.fab-dial-toggle {
+  position: relative;
+  background: #a73a00;
+  cursor: pointer;
+}
+
+.fab-dial-toggle:hover {
+  background: #8a3000;
   transform: translateY(-2px);
+  box-shadow: 0 6px 16px -4px rgb(0 9 25 / 30%);
+}
+
+.fab-dial-toggle .material-symbols-outlined {
+  position: absolute;
+  font-size: 1.625rem;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.fab-dial-icon-close {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+.fab-dial[data-open="true"] .fab-dial-icon-open {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.fab-dial[data-open="true"] .fab-dial-icon-close {
+  opacity: 1;
+  transform: rotate(0);
+}
+
+/* Sin JS no hay botón: las opciones quedan siempre visibles. Con JS se pliegan. */
+html:not(.js) .fab-dial-toggle {
+  display: none;
+}
+
+.js .fab-dial-menu > li {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.75rem) scale(0.9);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+  visibility: hidden;
+}
+
+.js .fab-dial[data-open="true"] .fab-dial-menu > li {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility 0s;
+  visibility: visible;
+}
+
+.js .fab-dial[data-open="true"] .fab-dial-menu > li:first-child {
+  transition-delay: 40ms;
 }
 
 /* No tapar el menú móvil abierto */
-body:has(.mobile-navigation[data-open="true"]) .floating-whatsapp,
-body:has(.mobile-navigation[data-open="true"]) .floating-call {
+body:has(.mobile-navigation[data-open="true"]) .fab-dial {
   opacity: 0;
   pointer-events: none;
   transform: scale(0.85);
 }
 
 /* Espacio al final del footer para que los flotantes no tapen el contenido */
+/* Un solo flotante: en desktop se reserva espacio a la derecha de la última fila en vez de sumar alto. */
 .site-footer > div {
-  padding-bottom: calc(var(--fab-size) + var(--fab-offset) + 1.5rem);
+  padding-bottom: 1.25rem;
+}
+
+.site-footer .footer-bottom {
+  padding-right: calc(var(--fab-size) + 1.5rem);
 }
 
 @media (max-width: 767px) {
@@ -1277,7 +1325,11 @@ body:has(.mobile-navigation[data-open="true"]) .floating-call {
   }
 
   .site-footer > div {
-    padding-bottom: calc(var(--fab-size) * 2 + var(--fab-gap) + var(--fab-offset) + 1.25rem);
+    padding-bottom: calc(var(--fab-size) + var(--fab-offset) + 1.25rem);
+  }
+
+  .site-footer .footer-bottom {
+    padding-right: 0;
   }
 }
 
@@ -1301,7 +1353,8 @@ body:has(.mobile-navigation[data-open="true"]) .floating-call {
   .ui-card:hover,
   .contact-channel:hover,
   .floating-whatsapp:hover,
-  .floating-call:hover {
+  .floating-call:hover,
+  .fab-dial-toggle:hover {
     transform: none !important;
   }
 }
@@ -1378,8 +1431,8 @@ main:focus {
 @media (forced-colors: active) {
   .cta-button,
   .cta-button-whatsapp,
-  .floating-whatsapp,
-  .floating-call,
+  .fab-dial-circle,
+  .fab-dial-toggle,
   .mobile-navigation-cta,
   .contact-channel {
     border: 2px solid ButtonText !important;
@@ -1680,5 +1733,228 @@ main:focus {
 @media (forced-colors: active) {
   .cta-btn-dark {
     border: 2px solid ButtonText;
+  }
+}
+
+/* ---- Formulario de contacto ---- */
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.contact-field label {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f2137;
+}
+
+.contact-field label span[aria-hidden='true'] {
+  color: #a73a00;
+}
+
+.contact-field-optional {
+  font-weight: 500;
+  color: #44474e;
+}
+
+.contact-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid #c4c6cf;
+  border-radius: 0.625rem;
+  background: #ffffff;
+  color: #0f2137;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem; /* 16px evita el zoom automático en iOS */
+  line-height: 1.4;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.contact-field :is(input, select, textarea):hover {
+  border-color: #74777f;
+}
+
+.contact-field :is(input, select, textarea):focus-visible {
+  border-color: #0f2137;
+}
+
+.contact-form.was-validated .contact-field :is(input, textarea):invalid {
+  border-color: #ba1a1a;
+  box-shadow: 0 0 0 1px #ba1a1a;
+}
+
+.contact-form-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Naranja de marca: blanco sobre #a73a00 ≈ 6.5:1 (AA). */
+.contact-form-submit {
+  border: 1px solid #a73a00;
+  background-color: #a73a00;
+  color: #ffffff;
+}
+
+.contact-form-submit:hover {
+  background-color: #8a3000;
+}
+
+.contact-form-submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.contact-form-status:empty {
+  display: none;
+}
+
+.contact-form-status[data-state='ok'] {
+  color: #146c2e;
+  font-weight: 700;
+}
+
+.contact-form-status[data-state='error'] {
+  color: #ba1a1a;
+  font-weight: 700;
+}
+
+/* ---- Hero: logo circular (PNG/WebP con transparencia real) ---- */
+.hero-media--logo {
+  position: relative;
+  border-radius: 9999px;
+}
+
+.hero-media--logo::before {
+  /* halo suave detrás del círculo para que el blanco no se pierda sobre el fondo claro */
+  position: absolute;
+  inset: 6%;
+  z-index: -1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(15 76 129 / 18%), transparent 70%);
+  content: '';
+  filter: blur(24px);
+}
+
+.hero-media--logo img {
+  border-radius: 9999px;
+  filter: drop-shadow(0 18px 30px rgb(0 9 25 / 16%)) drop-shadow(0 2px 6px rgb(0 9 25 / 10%));
+}
+
+/* ---- Separador de secciones con imagen de fondo (patrón de logos) ---- */
+.section-divider {
+  position: relative;
+  height: clamp(5.5rem, 11vw, 9rem);
+  overflow: hidden;
+  background-color: #0f2137;
+  background-image: var(--divider-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Capa de marca encima del dibujo: lo tiñe a navy y lo deja como textura sutil */
+.section-divider::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(15 33 55 / 88%), rgb(15 33 55 / 62%) 50%, rgb(15 33 55 / 88%));
+  content: '';
+}
+
+/* Filete naranja de marca en el borde inferior */
+.section-divider::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #a73a00, #d9480f 50%, #a73a00);
+  content: '';
+}
+
+@media (min-width: 1024px) {
+  .section-divider {
+    background-attachment: fixed; /* leve efecto parallax en desktop */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-divider {
+    background-attachment: scroll;
+  }
+}
+
+/* ---- Hero único: accesos directos a los servicios (Home) ---- */
+#servicios {
+  scroll-margin-top: 5.5rem;
+}
+
+.hero-services ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-service-link {
+  display: flex;
+  height: 100%;
+  min-height: 4rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid rgb(196 198 207 / 70%);
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: var(--ui-shadow-card);
+  color: #0f2137;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.hero-service-link:hover,
+.hero-service-link:focus-visible {
+  border-color: var(--ui-border-strong);
+  box-shadow: var(--ui-shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.hero-service-title {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hero-service-arrow {
+  flex-shrink: 0;
+  color: #a73a00;
+  font-size: 1.125rem !important;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.hero-service-link:hover .hero-service-arrow,
+.hero-service-link:focus-visible .hero-service-arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-service-link:hover,
+  .hero-service-link:focus-visible {
+    transform: none;
   }
 }

@@ -9,9 +9,9 @@ interface Props {
 const { icono, titulo, texto, etiqueta } = Astro.props;
 ---
 
-<article class="ui-card reveal group bg-surface-container-lowest p-6 sm:p-7 rounded-2xl border border-outline-variant/60 flex flex-col justify-between">
+<article class="ui-card reveal group bg-surface-container-lowest p-5 sm:p-6 rounded-2xl border border-outline-variant/60 flex flex-col justify-between">
   <div>
-    <div aria-hidden="true" class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+    <div aria-hidden="true" class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-4">
       <span class="material-symbols-outlined shrink-0 text-2xl" aria-hidden="true">{icono}</span>
     </div>
     <h3 class="font-headline-sm text-headline-sm text-primary mb-2">
@@ -21,7 +21,7 @@ const { icono, titulo, texto, etiqueta } = Astro.props;
       {texto}
     </p>
   </div>
-  <div class="mt-6 pt-4 border-t border-outline-variant/40 font-technical-code text-technical-code text-secondary-container font-bold">
+  <div class="mt-5 pt-3 border-t border-outline-variant/40 font-technical-code text-technical-code text-secondary-container font-bold">
     {etiqueta}
   </div>
 </article>

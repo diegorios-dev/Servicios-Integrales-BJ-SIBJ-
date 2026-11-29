@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import CtaBanner from '../components/CtaBanner.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -10,16 +12,15 @@ const services = [
   ['bolt', 'Mantenimiento preventivo', 'Mantenimiento preventivo de instalaciones eléctricas.', 'Prevención'],
 ];
 
-const segments = [
-  ['factory', 'Empresas', 'Instalaciones y mantenimiento eléctrico para empresas en Neuquén y Río Negro.'],
-  ['store', 'Comercios', 'Atención de instalaciones eléctricas de comercios.'],
-  ['home', 'Particulares', 'Trabajos eléctricos para particulares.'],
+const steps = [
+  ['01', 'Revisamos', 'Identificamos la falla y evaluamos la instalación.'],
+  ['02', 'Presupuestamos', 'Definimos el alcance y coordinamos el trabajo.'],
+  ['03', 'Resolvemos', 'Ejecutamos y comprobamos el funcionamiento.'],
 ];
 
 const faqs = [
   ['¿Qué trabajos realizan en tableros?', 'Realizamos revisión y trabajos en tableros, térmicas y contactores.'],
   ['¿Ofrecen mantenimiento preventivo?', 'Sí. Realizamos mantenimiento preventivo de instalaciones eléctricas.'],
-  ['¿Realizan instalaciones y reparaciones eléctricas?', 'Sí. Realizamos instalaciones y reparaciones eléctricas para empresas, comercios y particulares.'],
 ];
 
 ---
@@ -53,12 +54,8 @@ const faqs = [
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div class="lg:col-span-7 flex flex-col items-start">
-          <div class="hero-eyebrow mb-4">
-            <span class="material-symbols-outlined" aria-hidden="true">offline_bolt</span>
-            <span>Servicio Eléctrico Especializado</span>
-          </div>
-          <h1 id="electricidad-hero-title" class="text-4xl lg:text-5xl font-display-lg font-extrabold text-primary tracking-tight leading-tight mb-5">Electricidad y tableros para empresas, comercios y particulares <span class="text-accent">en Neuquén</span></h1>
-          <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mb-8">Diagnóstico de fallas, tableros, térmicas y contactores, instalaciones y reparaciones eléctricas y mantenimiento preventivo.</p>
+          <h1 id="electricidad-hero-title" class="text-4xl lg:text-5xl font-display-lg font-extrabold text-primary tracking-tight leading-tight mb-5">Electricidad y tableros <span class="text-accent">en Neuquén</span></h1>
+          <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mb-8">Diagnóstico, reparación y mantenimiento para que tus instalaciones funcionen con seguridad.</p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10">
             <a class="cta-button-whatsapp inline-flex items-center justify-center gap-3 bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3.5 rounded-lg font-label-md text-label-md transition-all duration-150 shadow-md active:scale-95" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Electricidad y Tableros en Neuquén')} target="_blank" rel="noopener noreferrer">
               <img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-6 h-6 object-contain" width="24" height="24" />
@@ -68,29 +65,22 @@ const faqs = [
               <span class="material-symbols-outlined text-base" aria-hidden="true">call</span><span>+54 9 299 506-4187</span>
             </a>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full border-t border-outline-variant/40 pt-6">
-            <div class="flex items-center gap-2.5 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/40"><span class="material-symbols-outlined text-secondary-container" aria-hidden="true">domain</span><span class="text-label-md text-primary font-bold">Atención a empresas, comercios y particulares</span></div>
-            <div class="flex items-center gap-2.5 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/40"><span class="material-symbols-outlined text-secondary-container" aria-hidden="true">location_on</span><span class="text-label-md text-primary font-bold">Cobertura en Neuquén y Río Negro</span></div>
-            <div class="flex items-center gap-2.5 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/40"><span class="material-symbols-outlined text-secondary-container" aria-hidden="true">verified_user</span><span class="text-label-md text-primary font-bold">Normas de seguridad</span></div>
+          <div class="flex flex-wrap gap-2 border-t border-outline-variant/40 pt-5">
+            <span class="rounded-full border border-outline-variant/60 bg-surface-container-lowest px-3 py-1 text-label-sm text-primary">Instalaciones</span>
+            <span class="rounded-full border border-outline-variant/60 bg-surface-container-lowest px-3 py-1 text-label-sm text-primary">Tableros</span>
+            <span class="rounded-full border border-outline-variant/60 bg-surface-container-lowest px-3 py-1 text-label-sm text-primary">Mantenimiento</span>
           </div>
         </div>
         <div class="lg:col-span-5 w-full">
-          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm relative overflow-hidden">
-            <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4 mb-4">
-              <div class="flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span><span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Disponibilidad Operativa SIBJ</span></div>
-              <span class="px-2 py-0.5 rounded text-label-sm bg-emerald-50 text-emerald-700 border border-emerald-200">En Servicio</span>
-            </div>
-            <div class="space-y-4">
-              <div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-xl" aria-hidden="true">electric_meter</span><div><p class="service-feature-title text-label-md text-primary">Diagnóstico de fallas</p><p class="text-body-sm text-on-surface-variant">Revisión de instalaciones eléctricas para localizar fallas.</p></div></div>
-              <div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-xl" aria-hidden="true">security</span><div><p class="service-feature-title text-label-md text-primary">Mantenimiento preventivo</p><p class="text-body-sm text-on-surface-variant">Tareas coordinadas de mantenimiento preventivo.</p></div></div>
-              <div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-start gap-3"><span class="material-symbols-outlined text-secondary-container text-xl" aria-hidden="true">fact_check</span><div><p class="service-feature-title text-label-md text-primary">Instalaciones y reparaciones eléctricas</p><p class="text-body-sm text-on-surface-variant">Trabajos eléctricos para empresas, comercios y particulares.</p></div></div>
-            </div>
-            <div class="mt-5 pt-4 border-t border-outline-variant/30 flex justify-between items-center text-label-sm text-on-surface-variant"><span>Base Operativa: Neuquén Capital</span></div>
+          <div class="relative rounded-2xl overflow-hidden border border-outline-variant bg-surface-container shadow-lg">
+            <img src={url('/assets/hero_electricidad.webp')} alt="Técnico de SIBJ trabajando en un tablero eléctrico en Neuquén" class="w-full h-[320px] sm:h-[420px] object-cover object-center" width="600" height="400" fetchpriority="high" />
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <SectionDivider />
 
   <section class="py-16 lg:py-24 bg-surface-container-low border-b border-outline-variant/30" aria-labelledby="electricidad-services-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
@@ -101,14 +91,15 @@ const faqs = [
     </div>
   </section>
 
-  <section class="py-16 lg:py-20 bg-surface-container-low border-b border-outline-variant/30" aria-labelledby="electricidad-segments-title">
+  <section class="electric-process py-16 lg:py-20 border-y border-outline-variant/30" style={`background-image: linear-gradient(rgb(11 26 44 / 91%), rgb(15 33 55 / 94%)), url('${url('/assets/cortador_secciones.webp')}');`} aria-labelledby="electricidad-process-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
-      <div class="max-w-3xl mb-12"><p class="text-label-sm uppercase tracking-wider text-secondary font-bold mb-2">Clientes atendidos</p><h2 id="electricidad-segments-title" class="text-headline-lg-mobile lg:text-headline-lg font-headline-lg font-bold text-primary tracking-tight">Para quién trabajamos</h2><p class="text-body-lg font-body-lg text-on-surface-variant mt-2">Atención para empresas, comercios y particulares en Neuquén.</p></div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {segments.map(([icon, title, description]) => <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/50"><div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-4" aria-hidden="true"><span class="material-symbols-outlined text-2xl">{icon}</span></div><h3 class="text-label-md text-primary mb-1">{title}</h3><p class="text-body-sm text-on-surface-variant">{description}</p></div>)}
+      <div class="mb-10 max-w-3xl"><p class="text-label-sm uppercase tracking-wider text-secondary-fixed font-bold">Un proceso claro</p><h2 id="electricidad-process-title" class="text-headline-lg-mobile lg:text-headline-lg font-headline-lg font-bold tracking-tight text-white">De la falla a la solución</h2></div>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {steps.map(([number, title, description]) => <article class="rounded-xl border border-white/15 bg-white/5 p-6 text-white backdrop-blur-sm"><span class="mb-3 block text-4xl font-headline-lg font-extrabold text-secondary-fixed">{number}</span><h3 class="mb-2 font-bold">{title}</h3><p class="text-body-sm text-white/75">{description}</p></article>)}
       </div>
     </div>
   </section>
+
 
   <section
     class="py-16 lg:py-24 border-b border-outline-variant/30 bg-cover bg-center"
@@ -118,8 +109,25 @@ const faqs = [
     <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin"><div class="text-center max-w-2xl mx-auto mb-12"><p class="text-label-sm uppercase tracking-wider text-secondary font-bold mb-2">Respuestas Técnicas</p><h2 id="electricidad-faq-title" class="text-headline-lg-mobile lg:text-headline-lg font-headline-lg font-bold text-primary tracking-tight">Preguntas frecuentes</h2><p class="text-body-lg font-body-lg text-on-surface-variant mt-2">Aclaraciones sobre metodología, mantenimiento y seguridad eléctrica.</p></div><div class="space-y-4">{faqs.map(([question, answer]) => <details class="group bg-surface-container-lowest/90 border border-outline-variant/60 rounded-xl overflow-hidden shadow-sm"><summary class="w-full px-6 py-4 flex items-center justify-between gap-4 text-label-md text-primary cursor-pointer list-none"><span>{question}</span><span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><div class="px-6 pb-5 text-body-md text-on-surface-variant border-t border-outline-variant/20 pt-3">{answer}</div></details>)}</div></div>
   </section>
 
-  <section class="cta-v-voltage py-16 md:py-20 text-surface-container-lowest" id="contacto" aria-labelledby="electricidad-contact-title">
-    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin"><div class="cta-card rounded-2xl p-8 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8"><div class="max-w-2xl text-center lg:text-left"><h2 id="electricidad-contact-title" class="text-headline-lg-mobile lg:text-headline-lg font-headline-lg font-bold tracking-tight mb-3">¿Necesitás asistencia técnica ahora?</h2><p class="text-body-lg text-on-primary-container">Atendemos requerimientos eléctricos para empresas, comercios y particulares en Neuquén.</p></div><div class="flex flex-col sm:flex-row items-stretch gap-4 w-full lg:w-auto"><a class="cta-button-whatsapp w-full sm:w-56 min-h-14 inline-flex items-center justify-center gap-2 bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3.5 rounded-lg font-label-md transition-all shadow-md" href={getWhatsAppLink('Hola SIBJ, necesito asistencia técnica para Electricidad y Tableros en Neuquén')} target="_blank" rel="noopener noreferrer"><img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" /><span>WhatsApp</span></a><a class="w-full sm:w-56 min-h-14 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border border-on-primary-container/40 text-surface-container-lowest hover:bg-surface-container-lowest/10 font-label-md transition-all" href="tel:+5492995064187"><span class="material-symbols-outlined text-lg" aria-hidden="true">call</span><span>+54 9 299 506-4187</span></a></div></div></div>
-  </section>
+  <CtaBanner
+    idPrefix="electricidad"
+    sectionId="contacto"
+    description="Atendemos requerimientos eléctricos para empresas, comercios y particulares en Neuquén."
+    whatsappMessage="Hola SIBJ, necesito asistencia técnica para Electricidad y Tableros en Neuquén"
+  />
   </div>
 </Layout>
+
+<style>
+  .electric-process {
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+  }
+
+  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+    .electric-process {
+      background-attachment: scroll;
+    }
+  }
+</style>

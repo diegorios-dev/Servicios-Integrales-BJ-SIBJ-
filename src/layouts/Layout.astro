@@ -223,9 +223,10 @@ const structuredData = {
 
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-  <link rel="icon" href={url('/favicon.ico')} sizes="any">
-  <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')}>
-  <link rel="apple-touch-icon" href={url('/assets/logo1.png')}>
+  <link rel="icon" href={url('/favicon.ico')} sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href={url('/favicon-32x32.png')} sizes="32x32">
+  <link rel="icon" type="image/png" href={url('/icon-192.png')} sizes="192x192">
+  <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} sizes="180x180">
   <link rel="sitemap" type="application/xml" href={absoluteUrl('sitemap-index.xml')}>
 
   <!-- Google Fonts: Hanken Grotesk & Manrope -->
@@ -234,7 +235,7 @@ const structuredData = {
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
   
   <!-- Material Symbols Outlined -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1&icon_names=ac_unit,add,apartment,arrow_forward,assignment_turned_in,badge,bolt,build,business,call,carpenter,check_circle,chevron_right,cleaning_services,corporate_fare,construction,design_services,domain,electric_meter,electrical_services,engineering,expand_more,fact_check,factory,file_open,format_paint,grid_goldenratio,grid_view,handyman,home,home_repair_service,location_on,local_shipping,mail,mode_fan,offline_bolt,oil_barrel,phone,plumbing,precision_manufacturing,propane_tank,ramp_right,recycling,remove,roofing,schedule,schema,search_check,security,shield,square_foot,store,storefront,sync,toggle_on,troubleshoot,umbrella,verified,verified_user,view_quilt,water,water_damage,warehouse&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1&icon_names=ac_unit,add,apartment,arrow_forward,assignment_turned_in,badge,bolt,build,business,call,carpenter,chat,check_circle,chevron_right,cleaning_services,close,construction,corporate_fare,design_services,domain,electric_meter,electrical_services,engineering,expand_more,fact_check,factory,file_open,format_paint,grid_goldenratio,grid_view,handyman,home,home_repair_service,local_shipping,location_on,mail,mode_fan,offline_bolt,oil_barrel,phone,plumbing,precision_manufacturing,propane_tank,ramp_right,recycling,remove,roofing,schedule,schema,search_check,security,shield,square_foot,store,storefront,sync,toggle_on,troubleshoot,umbrella,verified,verified_user,view_quilt,warehouse,water,water_damage&display=swap" rel="stylesheet">
 </head>
 <body class:list={['bg-background text-on-surface antialiased selection:bg-secondary-container selection:text-on-primary', pageClass]}>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -257,16 +258,44 @@ const structuredData = {
   if (reducedMotion) {
     revealElements.forEach((element) => element.classList.add('is-visible'));
   } else if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    // Los elementos siguen observados (sin unobserve) para poder re-animarlos.
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
       });
     }, { threshold: 0.12 });
 
     revealElements.forEach((element) => revealObserver.observe(element));
+
+    // Al volver arriba del todo, se reinician solo los elementos fuera del viewport:
+    // así no hay parpadeos en lo visible y al bajar de nuevo la entrada se reproduce otra vez.
+    const TOP_THRESHOLD = 8;
+    let armed = false;
+    let ticking = false;
+
+    const resetOffscreenReveals = () => {
+      const viewportHeight = window.innerHeight;
+      revealElements.forEach((element) => {
+        if (!element.classList.contains('is-visible')) return;
+        const { top, bottom } = element.getBoundingClientRect();
+        if (top >= viewportHeight || bottom <= 0) element.classList.remove('is-visible');
+      });
+    };
+
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const scrollY = window.scrollY;
+        if (scrollY > window.innerHeight * 0.5) {
+          armed = true;
+        } else if (armed && scrollY <= TOP_THRESHOLD) {
+          armed = false;
+          resetOffscreenReveals();
+        }
+      });
+    }, { passive: true });
   } else {
     revealElements.forEach((element) => element.classList.add('is-visible'));
   }
