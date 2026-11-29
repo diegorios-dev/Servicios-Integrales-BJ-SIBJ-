@@ -130,8 +130,16 @@ const serviceOptions = [...siteConfig.serviceCatalog, 'Otra consulta'];
           name: 'Formulario',
           data: { pagina: window.location.pathname, ubicacion: 'contacto' },
         });
-      } catch {
-        setStatus('No pudimos enviar la consulta. Probá de nuevo en unos minutos o escribinos por WhatsApp.', 'error');
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        console.error('[Formulario de contacto] FormSubmit rechazó el envío:', reason);
+        // Mientras el formulario no esté activado, FormSubmit responde "This form needs Activation…".
+        setStatus(
+          /activat/i.test(reason)
+            ? 'El formulario todavía no está activado. Revisá el email de activación de FormSubmit en la casilla de la empresa.'
+            : 'No pudimos enviar la consulta. Probá de nuevo en unos minutos o escribinos por WhatsApp.',
+          'error',
+        );
       } finally {
         button.disabled = false;
         label.textContent = 'Enviar consulta';
