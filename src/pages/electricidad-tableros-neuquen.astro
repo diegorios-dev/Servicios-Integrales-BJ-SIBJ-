@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import ContactSection from '../components/ContactSection.astro';
+import ServiceDetails from '../components/ServiceDetails.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -21,6 +22,20 @@ const steps = [
 const faqs = [
   ['¿Qué trabajos realizan en tableros?', 'Realizamos revisión y trabajos en tableros, térmicas y contactores.'],
   ['¿Ofrecen mantenimiento preventivo?', 'Sí. Realizamos mantenimiento preventivo de instalaciones eléctricas.'],
+  ['¿Por qué saltan las térmicas o el disyuntor?', 'Puede deberse a una sobrecarga, un cortocircuito, una fuga a tierra o un componente deteriorado. Lo recomendable es no rearmarlo una y otra vez y pedir un diagnóstico para encontrar la causa.'],
+  ['¿En qué zonas trabajan?', 'Trabajamos en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro. Consultanos por tu ubicación al pedir el presupuesto.'],
+];
+
+const detailParagraphs = [
+  'Atendemos instalaciones eléctricas de empresas, comercios y viviendas: diagnóstico de fallas, revisión y trabajos en tableros, reemplazo de térmicas y contactores, nuevas instalaciones y reparaciones.',
+  'Una instalación revisada a tiempo reduce el riesgo de cortes, daños en equipos y accidentes. Por eso, además de resolver la falla puntual, ofrecemos mantenimiento preventivo para detectar problemas antes de que afecten la actividad.',
+  'Trabajamos en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro. Coordinamos cada visita por WhatsApp, teléfono o a través del formulario de contacto.',
+];
+
+const audiences: Array<[string, string, string]> = [
+  ['factory', 'Empresas e industrias', 'Tableros, protecciones y mantenimiento eléctrico en plantas, oficinas y depósitos.'],
+  ['storefront', 'Comercios y locales', 'Instalaciones y reparaciones eléctricas para locales y sucursales.'],
+  ['home', 'Viviendas y particulares', 'Diagnóstico de fallas, térmicas y reparaciones eléctricas en tu casa.'],
 ];
 
 ---
@@ -30,10 +45,10 @@ const faqs = [
   description="Electricidad y tableros para empresas, comercios y particulares en Neuquén y Río Negro. Diagnóstico, reparación y mantenimiento preventivo profesional."
   ogTitle="Electricidad en Neuquén | Servicios Integrales BJ"
   ogDescription="Electricidad y tableros para empresas, comercios y particulares en Neuquén y Río Negro. Diagnóstico, reparación y mantenimiento preventivo profesional."
-  ogImage="/assets/hero-comercios.webp"
+  ogImage="/assets/hero_electricidad.webp"
   ogImageAlt="Instalación eléctrica atendida por SIBJ en Neuquén"
-  ogImageWidth={1270}
-  ogImageHeight={1239}
+  ogImageWidth={600}
+  ogImageHeight={400}
   service={{ name: "Electricidad y Tableros", description: "Diagnóstico de fallas, tableros, térmicas y contactores, instalaciones y reparaciones eléctricas y mantenimiento preventivo en Neuquén y Río Negro." }}
   faqItems={faqs.map(([question, answer]) => ({ question, answer }))}
 >
@@ -58,7 +73,7 @@ const faqs = [
           <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mb-8">Diagnóstico, reparación y mantenimiento para que tus instalaciones funcionen con seguridad.</p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10">
             <a class="cta-button-whatsapp inline-flex items-center justify-center gap-3 bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3.5 rounded-lg font-label-md text-label-md transition-all duration-150 shadow-md active:scale-95" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Electricidad y Tableros en Neuquén')} target="_blank" rel="noopener noreferrer">
-              <img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-6 h-6 object-contain" width="24" height="24" />
+              <img src={url('/assets/whatsapp.webp')} alt="" aria-hidden="true" class="w-6 h-6 object-contain" width="24" height="24" />
               <span>Pedir presupuesto por WhatsApp</span>
             </a>
             <a class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary hover:border-primary font-label-md text-label-md transition-all duration-150" href="tel:+5492995064187">
@@ -90,6 +105,14 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <ServiceDetails
+    idPrefix="electricidad"
+    eyebrow="Electricidad en Neuquén"
+    title="Electricidad y tableros en Neuquén y Río Negro"
+    paragraphs={detailParagraphs}
+    audiences={audiences}
+  />
 
   <section class="electric-process py-16 lg:py-20 border-y border-outline-variant/30" style={`background-image: linear-gradient(rgb(11 26 44 / 91%), rgb(15 33 55 / 94%)), url('${url('/assets/cortador_secciones.webp')}');`} aria-labelledby="electricidad-process-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">

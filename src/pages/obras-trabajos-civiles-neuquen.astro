@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactSection from '../components/ContactSection.astro';
+import ServiceDetails from '../components/ServiceDetails.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
@@ -24,6 +25,20 @@ const steps = [
 const faqs = [
   ['¿Qué trabajos civiles realizan?', 'Realizamos construcción, reformas, pisos y revestimientos, construcción en seco, instalaciones sanitarias y mantenimiento edilicio.'],
   ['¿Tienen un trabajo realizado con biodigestor?', 'Sí. Instalación de sistema sanitario con biodigestor para el tratamiento de aguas residuales.'],
+  ['¿Qué incluye el presupuesto de una obra?', 'Después de la visita técnica detallamos materiales, mano de obra y plazos según el trabajo acordado.'],
+  ['¿En qué zonas trabajan?', 'Trabajamos en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro. Consultanos por tu ubicación al pedir el presupuesto.'],
+];
+
+const detailParagraphs = [
+  'Ejecutamos obras y reformas para viviendas, oficinas, locales comerciales e instalaciones: albañilería, ampliaciones, remodelaciones, pisos y revestimientos, construcción en seco e instalaciones sanitarias.',
+  'Cada trabajo empieza con una visita técnica y un relevamiento en el lugar. Con esa información armamos el cómputo de materiales y mano de obra, y coordinamos la ejecución con plazos claros hasta la entrega.',
+  'Trabajamos en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro. Coordinamos cada visita por WhatsApp, teléfono o a través del formulario de contacto.',
+];
+
+const audiences: Array<[string, string, string]> = [
+  ['factory', 'Empresas e industrias', 'Ampliaciones, adecuaciones e infraestructura para plantas, oficinas y depósitos.'],
+  ['storefront', 'Comercios y locales', 'Reformas y remodelaciones de locales comerciales y oficinas.'],
+  ['home', 'Viviendas y particulares', 'Ampliaciones, reformas, pisos y baños para tu casa.'],
 ];
 
 ---
@@ -33,10 +48,10 @@ const faqs = [
   description="Obras, reformas y trabajos civiles para empresas, comercios y particulares en Neuquén y Río Negro. Coordinamos presupuestos y proyectos a cada necesidad."
   ogTitle="Obras Civiles en Neuquén | Servicios Integrales BJ"
   ogDescription="Obras, reformas y trabajos civiles para empresas, comercios y particulares en Neuquén y Río Negro. Coordinamos presupuestos y proyectos a cada necesidad."
-  ogImage="/assets/civiles.jpeg"
+  ogImage="/assets/civiles.webp"
   ogImageAlt="Técnico de SIBJ realizando trabajos civiles en Neuquén"
-  ogImageWidth={1280}
-  ogImageHeight={960}
+  ogImageWidth={1200}
+  ogImageHeight={900}
   service={{ name: "Obras y Trabajos Civiles", description: "Soluciones integrales en construcción, reformas y mantenimiento para empresas, industrias, comercios y particulares en Neuquén." }}
   faqItems={faqs.map(([question, answer]) => ({ question, answer }))}
 >
@@ -61,7 +76,7 @@ const faqs = [
           <p class="text-body-lg text-on-surface-variant mb-6 max-w-3xl">Construcción y mejoras para viviendas, comercios e instalaciones.</p>
           <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full sm:w-auto mb-6">
             <a class="cta-button-whatsapp bg-secondary-container hover:bg-secondary text-on-secondary font-label-md px-6 py-3.5 rounded flex items-center justify-center gap-3 transition-all shadow-sm" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Obras y Trabajos Civiles en Neuquén')} target="_blank" rel="noopener noreferrer">
-              <img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-5 h-5 object-contain" width="20" height="20" />
+              <img src={url('/assets/whatsapp.webp')} alt="" aria-hidden="true" class="w-5 h-5 object-contain" width="20" height="20" />
               <span class="sm:whitespace-nowrap">Pedir presupuesto por WhatsApp</span>
             </a>
             <a class="border border-outline-variant hover:border-primary bg-surface-container-lowest text-primary font-label-md px-6 py-3.5 rounded flex items-center justify-center gap-2 transition-all" href="tel:+5492995064187">
@@ -76,7 +91,7 @@ const faqs = [
         </div>
         <div class="civil-panel-column min-w-0 w-full">
           <div class="civil-panel relative w-full min-w-0 rounded-xl overflow-hidden border border-outline-variant shadow-lg">
-            <img src={url('/assets/civiles.jpeg')} alt="Técnico de SIBJ realizando trabajos de albañilería y hormigón" class="w-full h-[260px] sm:h-[340px] lg:h-[min(420px,calc(100svh-16rem))] lg:min-h-[320px] object-cover object-center" width="800" height="560" fetchpriority="high" />
+            <img src={url('/assets/civiles.webp')} alt="Técnico de SIBJ realizando trabajos de albañilería y hormigón" class="w-full h-[260px] sm:h-[340px] lg:h-[min(420px,calc(100svh-16rem))] lg:min-h-[320px] object-cover object-center" width="800" height="560" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -91,6 +106,14 @@ const faqs = [
       {services.map(([icon, title, description, label, footerIcon]) => <article class="group bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-secondary"><div><div class="icon-tile w-12 h-12 rounded-xl flex items-center justify-center mb-5" aria-hidden="true"><span class="material-symbols-outlined shrink-0 text-2xl" aria-hidden="true">{icon}</span></div><h3 class="text-lg font-bold text-primary mb-2">{title}</h3><p class="text-body-md text-on-surface-variant">{description}</p></div><div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between text-label-sm text-on-surface-variant"><span>{label}</span><span class="material-symbols-outlined shrink-0 text-sm text-secondary transition-transform group-hover:translate-x-1" aria-hidden="true">{footerIcon}</span></div></article>)}
     </div>
   </section>
+
+  <ServiceDetails
+    idPrefix="obras"
+    eyebrow="Obras en Neuquén"
+    title="Obras y reformas en Neuquén y Río Negro"
+    paragraphs={detailParagraphs}
+    audiences={audiences}
+  />
 
   <section class="obras-process border-y border-outline-variant py-16 lg:py-24" style={`background-image: linear-gradient(rgb(249 249 255 / 90%), rgb(240 243 255 / 93%)), url('${url('/assets/cortador_secciones.webp')}');`} aria-labelledby="obras-process-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">

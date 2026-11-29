@@ -15,8 +15,8 @@ import { url } from '../data/site';
   ogDescription="Servicios integrales de mantenimiento, obras e instalaciones para empresas, comercios y particulares en Neuquén y Río Negro. Solicitá presupuesto."
   ogImage="/assets/hero-comercios.webp"
   ogImageAlt="Personal realizando mantenimiento para empresas, comercios y particulares en Neuquén"
-  ogImageWidth={1270}
-  ogImageHeight={1239}
+  ogImageWidth={1200}
+  ogImageHeight={1171}
   pageClass="home-page"
 >
   <!-- HERO ÚNICO: propuesta de valor + accesos directos a los 4 servicios, todo en un solo bloque -->
@@ -37,6 +37,35 @@ import { url } from '../data/site';
       </ul>
     </nav>
   </Hero>
+
+  <!-- POR QUÉ SIBJ: texto descriptivo de la empresa + pilares -->
+  <section class="py-space-2xl bg-surface-container-low border-y border-outline-variant/30" aria-labelledby="about-title">
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <p class="font-technical-code text-technical-code text-secondary-container font-extrabold uppercase tracking-wider mb-2">Por qué elegirnos</p>
+          <h2 id="about-title" class="font-headline-xl text-headline-xl text-primary">Mantenimiento, obras e instalaciones en un solo lugar</h2>
+          <div class="mt-5 space-y-4 text-body-lg text-on-surface-variant leading-relaxed">
+            <p>Servicios Integrales BJ es una empresa de Neuquén que resuelve el mantenimiento, las obras y las instalaciones de empresas, comercios y particulares. Con un solo proveedor coordinás todos los oficios y evitás tener que buscar un contratista distinto para cada trabajo.</p>
+            <p>
+              Trabajamos en{' '}
+              {servicesData.map((service, index) => (
+                <>
+                  <a class="font-semibold text-primary underline decoration-secondary-container/50 underline-offset-4 hover:decoration-secondary-container" href={service.href}>{service.title.toLowerCase()}</a>{index < servicesData.length - 2 ? ', ' : index === servicesData.length - 2 ? ' y ' : ''}
+                </>
+              ))},
+              en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro.
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {pillarsData.map((pillar) => (
+            <PillarCard icono={pillar.icon} titulo={pillar.title} texto={pillar.text} etiqueta={pillar.number} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- TESTIMONIOS SECTION (Independiente y sin duplicación en servicios) -->
   <section class="testimonials-section border-b-[3px] border-secondary-container py-space-2xl" style={`background-image: linear-gradient(90deg, rgb(15 33 55 / 92%), rgb(15 33 55 / 80%) 50%, rgb(15 33 55 / 92%)), url('${url('/assets/cortador_secciones.webp')}');`} aria-labelledby="testimonials-title">

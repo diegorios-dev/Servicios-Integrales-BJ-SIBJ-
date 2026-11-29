@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import ContactSection from '../components/ContactSection.astro';
+import ServiceDetails from '../components/ServiceDetails.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -23,6 +24,20 @@ const steps = [
 const faqs = [
   ['¿Trabajan con planes preventivos para empresas?', 'Sí, diseñamos rutinas periódicas de revisión hidrosanitaria, cerramientos, cubiertas y pintura, con informes y prioridad para urgencias.'],
   ['¿Pueden trabajar sin interrumpir la actividad?', 'Coordinamos las tareas por etapas u horarios programados para minimizar la interferencia con la operación del cliente.'],
+  ['¿En qué zonas trabajan?', 'Trabajamos en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro. Consultanos por tu ubicación al pedir el presupuesto.'],
+  ['¿Cómo pido un presupuesto?', 'Escribinos por WhatsApp (podés enviar fotos del problema) o completá el formulario de contacto. Coordinamos un relevamiento para presupuestar con precisión.'],
+];
+
+const detailParagraphs = [
+  'En Servicios Integrales BJ nos ocupamos del mantenimiento edilicio preventivo y correctivo de oficinas, locales comerciales, industrias y viviendas. Resolvemos desde una pérdida de agua o una puerta que no cierra hasta trabajos de pintura, pisos y revestimientos, con un mismo equipo que coordina todos los oficios.',
+  'Para empresas y comercios armamos planes de mantenimiento periódicos: revisamos instalaciones sanitarias, cerramientos, cubiertas y terminaciones, priorizamos lo urgente y programamos el resto para no interrumpir la actividad. Así se evitan reparaciones más costosas y los espacios se mantienen en condiciones.',
+  'Trabajamos en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro. Coordinamos cada visita por WhatsApp, teléfono o a través del formulario de contacto.',
+];
+
+const audiences: Array<[string, string, string]> = [
+  ['factory', 'Empresas e industrias', 'Planes preventivos y atención de reparaciones en oficinas, plantas y depósitos.'],
+  ['storefront', 'Comercios y locales', 'Mantenimiento de locales y sucursales coordinado para no frenar la atención al público.'],
+  ['home', 'Viviendas y particulares', 'Reparaciones, pintura, plomería y mejoras para tu casa o departamento.'],
 ];
 
 ---
@@ -32,10 +47,10 @@ const faqs = [
   description="Mantenimiento edilicio preventivo y correctivo para empresas, comercios e industrias en Neuquén y Río Negro. Pedí presupuesto personalizado y atención técnica."
   ogTitle="Mantenimiento Edilicio en Neuquén | Servicios Integrales BJ"
   ogDescription="Mantenimiento edilicio preventivo y correctivo para empresas, comercios e industrias en Neuquén y Río Negro. Pedí presupuesto personalizado y atención técnica."
-  ogImage="/assets/mantenimiento_edilicio.jpg"
+  ogImage="/assets/mantenimiento_edilicio.webp"
   ogImageAlt="Técnico de SIBJ realizando mantenimiento edilicio en Neuquén"
-  ogImageWidth={2560}
-  ogImageHeight={1435}
+  ogImageWidth={1200}
+  ogImageHeight={673}
   service={{ name: "Mantenimiento Edilicio", description: "Servicios de mantenimiento preventivo y correctivo para empresas, comercios, industrias y particulares en Neuquén y Río Negro." }}
   faqItems={faqs.map(([question, answer]) => ({ question, answer }))}
 >
@@ -56,11 +71,11 @@ const faqs = [
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-6 flex flex-col items-start gap-4">
-          <h1 id="edilicio-hero-title" class="text-4xl lg:text-5xl font-display-lg font-bold text-primary tracking-tight leading-tight">Mantenimiento edilicio <span class="text-accent">sin complicaciones</span></h1>
+          <h1 id="edilicio-hero-title" class="text-4xl lg:text-5xl font-display-lg font-bold text-primary tracking-tight leading-tight">Mantenimiento edilicio <span class="text-accent">en Neuquén</span></h1>
           <p class="text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Reparaciones y tareas preventivas para mantener tus espacios en funcionamiento.</p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
             <a class="cta-button-whatsapp bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-md flex items-center justify-center gap-3 transition-all shadow-sm" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Mantenimiento Edilicio en Neuquén')} target="_blank" rel="noopener noreferrer">
-              <img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" />
+              <img src={url('/assets/whatsapp.webp')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" />
               <span>Pedir presupuesto por WhatsApp</span>
             </a>
             <a class="bg-surface-container-lowest border border-outline hover:border-primary hover:bg-surface-container-low transition-colors text-primary px-5 py-3 rounded-lg font-label-md flex items-center justify-center gap-2" href="tel:+5492995064187"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">phone</span>+54 9 299 506-4187</a>
@@ -73,7 +88,7 @@ const faqs = [
         </div>
         <div class="lg:col-span-6">
           <div class="relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container shadow-sm">
-            <img src={url('/assets/mantenimiento_edilicio.jpg')} alt="Técnico de SIBJ realizando mantenimiento edilicio en Neuquén" class="w-full h-[360px] sm:h-[400px] lg:h-[400px] object-cover object-center" width="800" height="560" fetchpriority="high" />
+            <img src={url('/assets/mantenimiento_edilicio.webp')} alt="Técnico de SIBJ realizando mantenimiento edilicio en Neuquén" class="w-full h-[360px] sm:h-[400px] lg:h-[400px] object-cover object-center" width="800" height="560" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -90,6 +105,14 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <ServiceDetails
+    idPrefix="edilicio"
+    eyebrow="Mantenimiento en Neuquén"
+    title="Mantenimiento edilicio en Neuquén y Río Negro"
+    paragraphs={detailParagraphs}
+    audiences={audiences}
+  />
 
   <section
     class="py-16 lg:py-24 border-y border-outline-variant/60 bg-cover bg-center"

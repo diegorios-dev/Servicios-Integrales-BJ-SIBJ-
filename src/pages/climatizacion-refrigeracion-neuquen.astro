@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import ContactSection from '../components/ContactSection.astro';
+import ServiceDetails from '../components/ServiceDetails.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -23,6 +24,20 @@ const steps = [
 const faqs = [
   ['¿Cómo se coordina una visita?', 'Podés contactarnos por WhatsApp para compartir el requerimiento, los datos del equipamiento y coordinar una visita en Neuquén.'],
   ['¿Cuál es la diferencia entre mantenimiento preventivo y correctivo?', 'El mantenimiento preventivo se realiza de forma programada para conservar el funcionamiento del equipo; el correctivo aborda fallas que requieren diagnóstico y reparación.'],
+  ['¿Cada cuánto conviene hacer el service del aire acondicionado?', 'Recomendamos al menos una revisión al año, idealmente antes de la temporada de mayor uso. En comercios y equipos de uso intensivo conviene hacerlo con mayor frecuencia.'],
+  ['¿En qué zonas trabajan?', 'Trabajamos en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro. Consultanos por tu ubicación al pedir el presupuesto.'],
+];
+
+const detailParagraphs = [
+  'Realizamos service, mantenimiento y reparación de equipos de aire acondicionado y de refrigeración comercial: cámaras y precámaras de frío, condensadoras y evaporadoras. Detectamos fugas, cargamos gas refrigerante y diagnosticamos fallas para que los equipos vuelvan a funcionar de forma eficiente.',
+  'Un equipo con mantenimiento al día consume menos energía, enfría mejor y dura más. En comercios gastronómicos, depósitos y locales con cámaras de frío, el mantenimiento preventivo ayuda a evitar cortes en la cadena de frío y pérdidas de mercadería.',
+  'Trabajamos en la ciudad de Neuquén y en distintas localidades de Neuquén y Río Negro. Coordinamos cada visita por WhatsApp, teléfono o a través del formulario de contacto.',
+];
+
+const audiences: Array<[string, string, string]> = [
+  ['factory', 'Empresas e industrias', 'Mantenimiento de equipos de climatización en oficinas, plantas y depósitos.'],
+  ['storefront', 'Comercios y locales', 'Cámaras de frío y aire acondicionado para locales y gastronomía.'],
+  ['home', 'Viviendas y particulares', 'Service, limpieza y reparación de aire acondicionado en tu hogar.'],
 ];
 
 ---
@@ -32,10 +47,10 @@ const faqs = [
   description="Climatización y refrigeración para empresas, comercios y particulares en Neuquén y Río Negro. Diagnóstico, reparación y mantenimiento con atención local."
   ogTitle="Climatización en Neuquén | Servicios Integrales BJ"
   ogDescription="Climatización y refrigeración para empresas, comercios y particulares en Neuquén y Río Negro. Diagnóstico, reparación y mantenimiento con atención local."
-  ogImage="/assets/climatizacion.png"
+  ogImage="/assets/climatizacion.webp"
   ogImageAlt="Técnico de SIBJ realizando mantenimiento en sistemas de climatización"
-  ogImageWidth={1448}
-  ogImageHeight={1086}
+  ogImageWidth={1200}
+  ogImageHeight={900}
   service={{ name: "Climatización y Refrigeración", description: "Aire acondicionado, cámaras y precámaras de frío, detección de fugas, carga de refrigerante, mantenimiento de condensadoras y evaporadoras, y diagnóstico y reparación de fallas en Neuquén." }}
   faqItems={faqs.map(([question, answer]) => ({ question, answer }))}
 >
@@ -60,7 +75,7 @@ const faqs = [
           <p class="text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Aire acondicionado y frío comercial: diagnóstico, mantenimiento y reparación.</p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
             <a class="cta-button-whatsapp bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-md flex items-center justify-center gap-3 transition-all shadow-sm" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén')} target="_blank" rel="noopener noreferrer">
-              <img src={url('/assets/whatsapp.png')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" />
+              <img src={url('/assets/whatsapp.webp')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" />
               <span>Pedir presupuesto por WhatsApp</span>
             </a>
             <a class="bg-surface-container-lowest border border-outline hover:border-primary hover:bg-surface-container-low transition-colors text-primary px-5 py-3 rounded-lg font-label-md flex items-center justify-center gap-2" href="tel:+5492995064187">Llamar: +54 9 299 506-4187</a>
@@ -73,7 +88,7 @@ const faqs = [
         </div>
         <div class="lg:col-span-6">
           <div class="relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container shadow-sm">
-            <img src={url('/assets/climatizacion.png')} alt="Técnico de SIBJ realizando mantenimiento en sistemas de climatización" class="w-full h-[360px] sm:h-[400px] lg:h-[400px] object-cover object-center" width="800" height="560" fetchpriority="high" />
+            <img src={url('/assets/climatizacion.webp')} alt="Técnico de SIBJ realizando mantenimiento en sistemas de climatización" class="w-full h-[360px] sm:h-[400px] lg:h-[400px] object-cover object-center" width="800" height="560" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -95,6 +110,14 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <ServiceDetails
+    idPrefix="clima"
+    eyebrow="Climatización en Neuquén"
+    title="Climatización y refrigeración en Neuquén y Río Negro"
+    paragraphs={detailParagraphs}
+    audiences={audiences}
+  />
 
   <section
     class="clima-process py-16 md:py-20 border-y border-outline-variant/60"
