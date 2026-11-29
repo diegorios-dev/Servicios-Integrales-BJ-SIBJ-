@@ -4,8 +4,8 @@ import Hero from '../components/Hero.astro';
 import PillarCard from '../components/PillarCard.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
 import ContactSection from '../components/ContactSection.astro'
-import SectionDivider from '../components/SectionDivider.astro';
 import { servicesData, pillarsData, testimonialsData } from '../data/services';
+import { url } from '../data/site';
 ---
 
 <Layout
@@ -38,16 +38,13 @@ import { servicesData, pillarsData, testimonialsData } from '../data/services';
     </nav>
   </Hero>
 
-  <SectionDivider />
-
-
   <!-- TESTIMONIOS SECTION (Independiente y sin duplicación en servicios) -->
-  <section class="bg-surface-bright border-b border-outline-variant/20 py-space-2xl" aria-labelledby="testimonials-title">
+  <section class="testimonials-section border-b-[3px] border-secondary-container py-space-2xl" style={`background-image: linear-gradient(90deg, rgb(15 33 55 / 92%), rgb(15 33 55 / 80%) 50%, rgb(15 33 55 / 92%)), url('${url('/assets/cortador_secciones.webp')}');`} aria-labelledby="testimonials-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin text-center">
       <div class="section-intro max-w-3xl mb-space-lg text-center mx-auto">
-        <p class="font-technical-code text-technical-code text-secondary-container font-extrabold uppercase tracking-wider block mb-2">Casos de Éxito y Testimonios</p>
-        <h2 id="testimonials-title" class="font-headline-xl text-headline-xl text-primary">Testimonios de Clientes</h2>
-        <p class="font-body-md text-body-md text-on-surface-variant mt-3">Empresas y organizaciones que confían en nuestras soluciones técnicas para garantizar la continuidad operativa de sus instalaciones.</p>
+        <p class="font-technical-code text-technical-code text-secondary-fixed font-extrabold uppercase tracking-wider block mb-2">Casos de Éxito y Testimonios</p>
+        <h2 id="testimonials-title" class="font-headline-xl text-headline-xl text-white">Testimonios de Clientes</h2>
+        <p class="font-body-md text-body-md text-white/80 mt-3">Empresas y organizaciones que confían en nuestras soluciones técnicas para garantizar la continuidad operativa de sus instalaciones.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg lg:gap-8 w-full text-left">
         {testimonialsData.map((testi) => (
@@ -66,9 +63,22 @@ import { servicesData, pillarsData, testimonialsData } from '../data/services';
     </div>
   </section>
 
-  <SectionDivider />
-
   <ContactSection />
 
   <!-- CTA BANNER (acoplado al bloque de contacto) -->
 </Layout>
+
+<style>
+  .testimonials-section {
+    background-color: #0f2137;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .testimonials-section {
+      background-attachment: fixed;
+    }
+  }
+</style>
