@@ -78,6 +78,7 @@ const serviceOptions = [...siteConfig.serviceCatalog, 'Otra consulta'];
 
 <script>
   type VercelAnalytics = (event: 'event', payload: { name: string; data?: Record<string, string> }) => void;
+  type SibjTrack = (name: string, params?: Record<string, string>) => void;
 
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('[data-form-status]');
@@ -129,6 +130,11 @@ const serviceOptions = [...siteConfig.serviceCatalog, 'Otra consulta'];
         (window as unknown as { va?: VercelAnalytics }).va?.('event', {
           name: 'Formulario',
           data: { pagina: window.location.pathname, ubicacion: 'contacto' },
+        });
+        // Google Tag Manager / GA4: evento recomendado de "cliente potencial".
+        (window as unknown as { sibjTrack?: SibjTrack }).sibjTrack?.('generate_lead', {
+          pagina: window.location.pathname,
+          servicio: String(data.servicio ?? ''),
         });
       } catch (error) {
         const reason = error instanceof Error ? error.message : String(error);

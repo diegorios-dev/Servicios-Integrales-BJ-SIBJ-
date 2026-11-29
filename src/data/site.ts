@@ -11,6 +11,10 @@ export interface SiteConfig {
   basePath: string;
   serviceCatalog: string[];
   url: string;
+  /** Contenedor de Google Tag Manager (GTM-XXXXXXX). Vacío = desactivado. */
+  googleTagManagerId: string;
+  /** ID de Google Analytics 4 directo, sin GTM (G-XXXXXXXXXX). Vacío = desactivado. */
+  googleAnalyticsId: string;
   openingHours: {
     days: string[];
     opens: string;
@@ -37,6 +41,8 @@ export const siteConfig: SiteConfig = {
     "Electricidad y Tableros",
   ],
   url: "https://servicios-integrales-sibj.vercel.app",
+  googleTagManagerId: "GTM-M4LJR6C6",
+  googleAnalyticsId: "G-149PS0CTKE",
   openingHours: {
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "08:00",

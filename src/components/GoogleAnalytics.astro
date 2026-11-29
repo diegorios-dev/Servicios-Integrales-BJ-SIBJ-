@@ -1,0 +1,76 @@
+---
+import { siteConfig } from '../data/site';
+
+// Medición con Google Tag Manager y/o Google Analytics 4.
+// - GTM: PUBLIC_GTM_ID o siteConfig.googleTagManagerId (GTM-XXXXXXX). GA4 se configura dentro de GTM.
+// - GA4 directo (opcional, sin GTM): PUBLIC_GA_MEASUREMENT_ID o siteConfig.googleAnalyticsId (G-XXXXXXXXXX).
+// Solo se carga en el build de producción, para no ensuciar las métricas con `astro dev`.
+interface Props {
+  /** "head" carga los scripts; "body" agrega el <noscript> de GTM al inicio del <body>. */
+  position?: 'head' | 'body';
+}
+
+const { position = 'head' } = Astro.props;
+const gtmId = (import.meta.env.PUBLIC_GTM_ID || siteConfig.googleTagManagerId || '').trim();
+const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || siteConfig.googleAnalyticsId || '').trim();
+const gtmEnabled = import.meta.env.PROD && /^GTM-[A-Z0-9]+$/i.test(gtmId);
+const gaEnabled = import.meta.env.PROD && /^G-[A-Z0-9]+$/i.test(gaId);
+---
+
+{position === 'head' && (gtmEnabled || gaEnabled) && (
+  <>
+    <script is:inline define:vars={{ gtmId: gtmEnabled ? gtmId : '', gaId: gaEnabled ? gaId : '' }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+
+      // Google Tag Manager (fragmento oficial).
+      if (gtmId) {
+        dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var gtmScript = document.createElement('script');
+        gtmScript.async = true;
+        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+        document.head.appendChild(gtmScript);
+      }
+
+      // GA4 directo (solo si se configuró un ID G-…).
+      if (gaId) {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+        document.head.appendChild(gaScript);
+        gtag('js', new Date());
+        gtag('config', gaId);
+      }
+
+      // Envía un evento a GTM (dataLayer, para usar como "Evento personalizado") y a GA4 directo si existe.
+      window.sibjTrack = function (name, params) {
+        params = params || {};
+        var payload = { event: name };
+        for (var key in params) payload[key] = params[key];
+        dataLayer.push(payload);
+        if (gaId) gtag('event', name, params);
+      };
+
+      // Clics en los canales de contacto (WhatsApp, teléfono y email), en cualquier parte del sitio.
+      document.addEventListener('click', function (event) {
+        var link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        var channel = href.indexOf('wa.me/') !== -1 ? 'whatsapp'
+          : href.indexOf('tel:') === 0 ? 'telefono'
+          : href.indexOf('mailto:') === 0 ? 'email'
+          : null;
+        if (!channel) return;
+        window.sibjTrack('contacto_' + channel, {
+          pagina: window.location.pathname,
+          ubicacion: (link.closest('section, header, footer, aside') || {}).id || '',
+        });
+      });
+    </script>
+  </>
+)}
+
+{position === 'body' && gtmEnabled && (
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+)}
