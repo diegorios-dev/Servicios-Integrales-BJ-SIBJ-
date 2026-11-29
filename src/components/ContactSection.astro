@@ -1,10 +1,30 @@
 ---
 import { siteConfig, getWhatsAppLink, url } from '../data/site';
 import ContactForm from './ContactForm.astro';
+
+interface Props {
+  /** Servicio preseleccionado en el formulario. */
+  service?: string;
+  /** Mensaje prearmado del botón de WhatsApp. */
+  whatsappMessage?: string;
+  /** Fondo de la sección: claro o plano navy con grilla. */
+  background?: 'default' | 'blueprint';
+}
+
+const {
+  service,
+  whatsappMessage = 'Hola SIBJ, solicito asistencia técnica inmediata',
+  background = 'default',
+} = Astro.props;
+
+const backgroundClass = {
+  default: 'bg-background border-t border-outline-variant/30',
+  blueprint: 'cta-v-blueprint',
+}[background];
 ---
 
 <section
-  class="pt-space-2xl pb-space-xl bg-background border-t border-outline-variant/30"
+  class:list={['pt-space-2xl pb-space-xl', backgroundClass]}
   id="contacto"
   aria-labelledby="contact-title"
 >
@@ -37,7 +57,7 @@ import ContactForm from './ContactForm.astro';
             </a>
 
             <!-- WhatsApp -->
-            <a class="contact-channel cta-button-whatsapp flex gap-4 p-4 rounded-xl items-center border" href={getWhatsAppLink("Hola SIBJ, solicito asistencia técnica inmediata")} rel="noopener noreferrer" target="_blank">
+            <a class="contact-channel cta-button-whatsapp flex gap-4 p-4 rounded-xl items-center border" href={getWhatsAppLink(whatsappMessage)} rel="noopener noreferrer" target="_blank">
               <span class="contact-channel-icon contact-channel-icon--whatsapp" aria-hidden="true"><img src={url('/assets/whatsapp.png')} alt="" class="w-6 h-6" width="24" height="24" /></span>
               <div class="min-w-0">
                 <span class="font-technical-code text-xs text-white block uppercase font-bold">Canal Directo</span>
@@ -68,7 +88,7 @@ import ContactForm from './ContactForm.astro';
 
       <!-- Formulario de consulta: envía un email sin salir del sitio -->
       <div class="lg:col-span-5">
-        <ContactForm />
+        <ContactForm service={service} />
       </div>
 
     </div>

@@ -5,7 +5,14 @@ import { siteConfig } from '../data/site';
 // Con JS se envía por fetch sin salir de la página; sin JS, el form hace POST normal y vuelve al sitio.
 const formEndpoint = `https://formsubmit.co/${siteConfig.email}`;
 const ajaxEndpoint = `https://formsubmit.co/ajax/${siteConfig.email}`;
-const returnUrl = `${siteConfig.url}/?enviado=1#contacto`;
+interface Props {
+  /** Servicio preseleccionado en el desplegable (en las páginas de servicio). */
+  service?: string;
+}
+
+const { service } = Astro.props;
+// Tras el envío sin JS, FormSubmit vuelve a la misma página donde se completó el formulario.
+const returnUrl = `${siteConfig.url}${Astro.url.pathname}?enviado=1#contacto`;
 const serviceOptions = [...siteConfig.serviceCatalog, 'Otra consulta'];
 ---
 
@@ -52,7 +59,7 @@ const serviceOptions = [...siteConfig.serviceCatalog, 'Otra consulta'];
   <div class="contact-field">
     <label for="cf-servicio">Servicio de interés</label>
     <select id="cf-servicio" name="servicio">
-      {serviceOptions.map((option) => <option value={option}>{option}</option>)}
+      {serviceOptions.map((option) => <option value={option} selected={option === service}>{option}</option>)}
     </select>
   </div>
 

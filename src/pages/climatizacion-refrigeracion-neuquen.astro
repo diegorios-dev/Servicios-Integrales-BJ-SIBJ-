@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
-import CtaBanner from '../components/CtaBanner.astro';
+import ContactSection from '../components/ContactSection.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -133,12 +133,10 @@ const faqs = [
     </div>
   </section>
 
-  <CtaBanner
-    idPrefix="clima"
-    sectionId="contacto"
-    description="Contactá con nuestro equipo en Neuquén para coordinar un relevamiento o solicitar cotización."
+  <ContactSection
+    service="Climatización y Refrigeración"
     whatsappMessage="Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén"
-    whatsappLabel="Solicitar presupuesto"
+    background="blueprint"
   />
   </div>
 </Layout>

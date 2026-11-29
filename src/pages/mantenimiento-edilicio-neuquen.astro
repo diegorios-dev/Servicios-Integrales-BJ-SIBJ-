@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
-import CtaBanner from '../components/CtaBanner.astro';
+import ContactSection from '../components/ContactSection.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -102,12 +102,10 @@ const faqs = [
     </div>
   </section>
 
-  <CtaBanner
-    idPrefix="edilicio"
-    sectionId="contacto"
-    eyebrow="Respuesta Técnica en Neuquén"
-    description="Coordinamos un relevamiento sin compromiso para tu empresa, comercio o vivienda."
+  <ContactSection
+    service="Mantenimiento Edilicio"
     whatsappMessage="Hola SIBJ, necesito asistencia técnica para un servicio edilicio"
+    background="blueprint"
   />
   </div>
 </Layout>
