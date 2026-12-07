@@ -1,0 +1,662 @@
+---
+interface Props {
+  idPrefix: string;
+  eyebrow: string;
+  title: string;
+  /** [question, answer] pairs */
+  items: string[][];
+  /** Material Symbols icon per item (must be included in the Layout icon subset). */
+  icons?: string[];
+  backgroundImage?: string;
+}
+
+const { idPrefix, eyebrow, title, items, icons = [], backgroundImage } = Astro.props;
+const titleId = `${idPrefix}-faq-title`;
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+
+<section
+  class="faq-cards-section py-16 md:py-20 border-b border-outline-variant/60"
+  style={backgroundImage ? `--faq-bg: url('${backgroundImage}');` : undefined}
+  aria-labelledby={titleId}
+>
+  <div class="faq-cards-content max-w-5xl mx-auto px-margin-mobile md:px-margin">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="font-label-sm uppercase tracking-wider text-secondary font-bold">{eyebrow}</p>
+      <h2 id={titleId} class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold mt-1">{title}</h2>
+    </div>
+
+    <div class="faq-grid" data-faq-grid>
+      {items.map(([question, answer], i) => {
+        const qId = `${idPrefix}-faq-q-${i}`;
+        const aId = `${idPrefix}-faq-a-${i}`;
+        return (
+          <article class="faq-card" data-faq-card style={`--i:${i}`}>
+            <div class="faq-card__inner">
+              <span class="faq-card__glow" aria-hidden="true"></span>
+
+              <div class="faq-card__front">
+                <div class="faq-card__top">
+                  <span class="faq-card__icon" aria-hidden="true">
+                    <span class="material-symbols-outlined">{icons[i] ?? 'chat'}</span>
+                  </span>
+                  <span class="faq-card__num" aria-hidden="true">{pad(i)}</span>
+                </div>
+                <h3 class="faq-card__question">
+                  <button id={qId} type="button" class="faq-card__trigger" aria-expanded="false" aria-controls={aId}>
+                    {question}
+                  </button>
+                </h3>
+                <span class="faq-card__hint" aria-hidden="true">
+                  <span class="faq-card__hint-line"></span>
+                  <span class="material-symbols-outlined">add</span>
+                </span>
+              </div>
+
+              <div class="faq-card__answer" id={aId} role="region" aria-labelledby={qId}>
+                <span class="faq-card__answer-num" aria-hidden="true">{pad(i)}</span>
+                <p>{answer}</p>
+                <span class="faq-card__progress" aria-hidden="true"></span>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --faq-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  .faq-cards-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .faq-cards-section::before {
+    content: '';
+    position: absolute;
+    inset: -2%;
+    z-index: -1;
+    background:
+      linear-gradient(rgb(249 249 255 / 0.2), rgb(240 243 255 / 0.2)),
+      var(--faq-bg, none) center / cover no-repeat;
+    transform: translate3d(0, var(--faq-parallax, 0px), 0) scale(1.04);
+    animation: faq-bg-drift 24s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .faq-cards-content {
+    position: relative;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    perspective: 1200px;
+  }
+
+  @media (min-width: 768px) {
+    .faq-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  /* ---------- Base (works without JS: question + answer stacked) ---------- */
+  .faq-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    --ox: 50%;
+    --oy: 100%;
+    position: relative;
+    border-radius: 1.25rem;
+    transform-style: preserve-3d;
+  }
+
+  /* Animated conic border */
+  .faq-card__inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--faq-angle), rgb(167 58 0 / 0.05) 0deg, rgb(167 58 0 / 0.75) 60deg, rgb(255 181 153 / 0.9) 90deg, rgb(167 58 0 / 0.05) 150deg, rgb(0 9 25 / 0.12) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 4;
+    animation: faq-border-spin 7s linear infinite;
+    animation-delay: calc(var(--i) * -1.75s);
+  }
+
+  .faq-card__inner {
+    position: relative;
+    height: 100%;
+    min-height: 15rem;
+    border-radius: inherit;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.86);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 1px 2px rgb(15 33 55 / 6%), 0 18px 40px -18px rgb(15 33 55 / 35%);
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+    will-change: transform;
+  }
+
+  .faq-card__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(320px circle at var(--mx) var(--my), rgb(255 181 153 / 0.45), transparent 60%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .faq-card__front {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: inherit;
+    padding: 1.5rem 1.5rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .faq-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .faq-card__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    color: #a73a00;
+    background: linear-gradient(135deg, #ffdbce, #fff4ef);
+    box-shadow: inset 0 0 0 1px rgb(167 58 0 / 0.15);
+    animation: faq-float 5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -1.2s);
+  }
+
+  .faq-card__icon .material-symbols-outlined {
+    font-size: 26px;
+  }
+
+  .faq-card__num {
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 3.5rem;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(0 9 25 / 0.16);
+    letter-spacing: -0.04em;
+    transition: transform 500ms var(--ease-out), -webkit-text-stroke-color 300ms ease;
+  }
+
+  .faq-card__question {
+    margin-top: auto;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #000919;
+  }
+
+  .faq-card__trigger {
+    all: unset;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* Stretch the button over the whole card so any tap toggles it */
+  .faq-card__trigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: 1.25rem;
+  }
+
+  .faq-card__trigger:focus-visible {
+    outline: none;
+  }
+
+  .faq-card:has(.faq-card__trigger:focus-visible) {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: 4px;
+  }
+
+  .faq-card__hint {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #a73a00;
+  }
+
+  .faq-card__hint-line {
+    height: 2px;
+    width: 2rem;
+    border-radius: 2px;
+    background: currentColor;
+    transition: width 500ms var(--ease-out);
+  }
+
+  .faq-card__hint .material-symbols-outlined {
+    font-size: 22px;
+    transition: transform 500ms var(--ease-out);
+    animation: faq-hint-pulse 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.6s);
+  }
+
+  .faq-card.is-open .faq-card__hint .material-symbols-outlined {
+    animation: none;
+  }
+
+  /* Barra que marca cuánto falta para pasar a la siguiente pregunta. */
+  .faq-card__progress {
+    display: none;
+  }
+
+  :global(.js) .faq-card__progress {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #a73a00, #ffb599);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  :global(.js) .faq-card.is-auto .faq-card__progress {
+    animation: faq-progress var(--faq-cycle, 5200ms) linear forwards;
+  }
+
+  .faq-grid.is-paused .faq-card.is-auto .faq-card__progress {
+    animation-play-state: paused;
+  }
+
+  .faq-card__answer {
+    position: relative;
+    z-index: 3;
+    padding: 0 1.5rem 1.5rem;
+    color: rgb(0 9 25 / 0.75);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .faq-card__answer-num {
+    display: none;
+  }
+
+  /* ---------- Interactive layer (JS enabled) ---------- */
+  :global(.js) .faq-card__answer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.75rem 1.5rem;
+    color: #f9f9ff;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgb(167 58 0 / 0.55), transparent 55%),
+      linear-gradient(160deg, #0b1f3a 0%, #000919 100%);
+    clip-path: circle(0% at var(--ox) var(--oy));
+    transition: clip-path 650ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  :global(.js) .faq-card__answer-num {
+    display: block;
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    font-weight: 800;
+    font-size: 3.5rem;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(255 181 153 / 0.45);
+    letter-spacing: -0.04em;
+  }
+
+  :global(.js) .faq-card__answer p {
+    position: relative;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+    transition: opacity 350ms ease, transform 500ms var(--ease-out), filter 400ms ease;
+  }
+
+  :global(.js) .faq-card__answer p::before {
+    content: '';
+    display: block;
+    width: 2.25rem;
+    height: 3px;
+    border-radius: 3px;
+    margin-bottom: 0.9rem;
+    background: linear-gradient(90deg, #ffb599, #a73a00);
+  }
+
+  /* Open state */
+  .faq-card.is-open .faq-card__inner {
+    box-shadow: 0 1px 2px rgb(15 33 55 / 6%), 0 30px 60px -20px rgb(0 9 25 / 55%);
+  }
+
+  .faq-card.is-open .faq-card__glow {
+    opacity: 1;
+  }
+
+  .faq-card.is-open .faq-card__num {
+    transform: translateY(-6px) scale(1.08);
+    -webkit-text-stroke-color: rgb(167 58 0 / 0.5);
+  }
+
+  .faq-card.is-open .faq-card__hint-line {
+    width: 4.5rem;
+  }
+
+  .faq-card.is-open .faq-card__hint .material-symbols-outlined {
+    transform: rotate(135deg);
+  }
+
+  :global(.js) .faq-card.is-open .faq-card__answer {
+    clip-path: circle(150% at var(--ox) var(--oy));
+  }
+
+  :global(.js) .faq-card.is-open .faq-card__answer p {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition-delay: 180ms;
+  }
+
+  /* Hover (before opening): light up the card */
+  @media (hover: hover) and (pointer: fine) {
+    .faq-card:hover .faq-card__glow {
+      opacity: 1;
+    }
+  }
+
+  /* Entrance stagger */
+  :global(.js) .faq-card {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+
+  :global(.js) .faq-grid.is-in .faq-card {
+    animation: faq-card-in 700ms var(--ease-out) forwards;
+    animation-delay: calc(var(--i) * 110ms);
+  }
+
+  @keyframes faq-card-in {
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes faq-bg-drift {
+    from { transform: translate3d(0, var(--faq-parallax, 0px), 0) scale(1.04); }
+    to { transform: translate3d(-1.5%, var(--faq-parallax, 0px), 0) scale(1.12); }
+  }
+
+  @keyframes faq-hint-pulse {
+    0%, 70%, 100% { transform: scale(1) rotate(0deg); }
+    35% { transform: scale(1.3) rotate(90deg); }
+  }
+
+  @keyframes faq-progress {
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes faq-border-spin {
+    to { --faq-angle: 360deg; }
+  }
+
+  @keyframes faq-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(-4deg); }
+  }
+
+  @media (max-width: 767px) {
+    .faq-card__inner { min-height: 13.5rem; }
+    .faq-card__num, :global(.js) .faq-card__answer-num { font-size: 2.75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-card__inner::before,
+    .faq-card__icon,
+    .faq-cards-section::before,
+    .faq-card__hint .material-symbols-outlined { animation: none; }
+    :global(.js) .faq-card { opacity: 1; transform: none; }
+    :global(.js) .faq-grid.is-in .faq-card { animation: none; }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const CYCLE_MS = 5200;
+
+  // Parallax suave del fondo al hacer scroll.
+  const sections = [...document.querySelectorAll<HTMLElement>('.faq-cards-section')];
+  if (!reduceMotion && sections.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      sections.forEach((section) => {
+        const r = section.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const progress = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        section.style.setProperty('--faq-parallax', `${(progress * -40).toFixed(1)}px`);
+      });
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-faq-grid]').forEach((grid) => {
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-faq-card]')];
+
+    // ---- Reproducción automática: abre las preguntas de a una ----
+    // Se pausa con el mouse encima, el foco del teclado o fuera de pantalla,
+    // y se detiene del todo cuando el usuario toca una tarjeta.
+    let autoIndex = -1;
+    let autoTimer = 0;
+    let remaining = CYCLE_MS;
+    let startedAt = 0;
+    let stopped = reduceMotion;
+    let inView = false;
+    let hoverPause = false;
+    let focusPause = false;
+
+    const closeAuto = () => {
+      const card = cards[autoIndex];
+      if (!card) return;
+      card.classList.remove('is-auto');
+      if (!card.matches(':hover')) {
+        card.classList.remove('is-open');
+        card.querySelector('.faq-card__trigger')?.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    const openAuto = (index: number) => {
+      closeAuto();
+      autoIndex = index % cards.length;
+      const card = cards[autoIndex];
+      card.style.setProperty('--ox', '12%');
+      card.style.setProperty('--oy', '88%');
+      void card.offsetWidth; // reinicia la animación de la barra
+      card.classList.add('is-open', 'is-auto');
+      card.querySelector('.faq-card__trigger')?.setAttribute('aria-expanded', 'true');
+      remaining = CYCLE_MS;
+      schedule();
+    };
+
+    const schedule = () => {
+      window.clearTimeout(autoTimer);
+      if (stopped || !inView || hoverPause || focusPause) return;
+      startedAt = performance.now();
+      autoTimer = window.setTimeout(() => openAuto(autoIndex + 1), remaining);
+    };
+
+    const pause = () => {
+      if (autoTimer) remaining = Math.max(400, remaining - (performance.now() - startedAt));
+      window.clearTimeout(autoTimer);
+      autoTimer = 0;
+      grid.classList.add('is-paused');
+    };
+
+    const resume = () => {
+      if (stopped || !inView || hoverPause || focusPause) return;
+      grid.classList.remove('is-paused');
+      if (autoIndex < 0) openAuto(0);
+      else schedule();
+    };
+
+    const stopAuto = () => {
+      if (stopped) return;
+      stopped = true;
+      window.clearTimeout(autoTimer);
+      cards[autoIndex]?.classList.remove('is-auto');
+    };
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) {
+          // Pequeña espera para que termine la entrada de las tarjetas.
+          if (autoIndex < 0) window.setTimeout(resume, 1200);
+          else resume();
+        } else pause();
+      }, { threshold: 0.3 }).observe(grid);
+    }
+
+    grid.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hoverPause = true;
+      pause();
+      closeAuto();
+    });
+    grid.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hoverPause = false;
+      resume();
+    });
+    grid.addEventListener('focusin', () => { focusPause = true; pause(); });
+    grid.addEventListener('focusout', (e) => {
+      if (grid.contains(e.relatedTarget as Node)) return;
+      focusPause = false;
+      resume();
+    });
+    grid.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') stopAuto();
+    });
+    document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+    // Staggered entrance
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          grid.classList.add('is-in');
+          io.disconnect();
+        }
+      }, { threshold: 0.15 });
+      io.observe(grid);
+    } else {
+      grid.classList.add('is-in');
+    }
+
+    cards.forEach((card) => {
+      const trigger = card.querySelector<HTMLButtonElement>('.faq-card__trigger');
+      if (!trigger) return;
+
+      const setOrigin = (x: string, y: string) => {
+        card.style.setProperty('--ox', x);
+        card.style.setProperty('--oy', y);
+      };
+
+      const setOpen = (open: boolean) => {
+        card.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+      };
+
+      const pointerPos = (e: PointerEvent | MouseEvent) => {
+        const r = card.getBoundingClientRect();
+        return {
+          x: ((e.clientX - r.left) / r.width) * 100,
+          y: ((e.clientY - r.top) / r.height) * 100,
+        };
+      };
+
+      let hovering = false;
+
+      if (canHover) {
+        card.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          hovering = true;
+          const { x, y } = pointerPos(e);
+          setOrigin(`${x}%`, `${y}%`);
+          setOpen(true);
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const { x, y } = pointerPos(e);
+          card.style.setProperty('--mx', `${x}%`);
+          card.style.setProperty('--my', `${y}%`);
+          if (!reduceMotion) {
+            card.style.setProperty('--ry', `${(x - 50) / 7}deg`);
+            card.style.setProperty('--rx', `${(50 - y) / 7}deg`);
+          }
+        });
+
+        card.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          hovering = false;
+          const { x, y } = pointerPos(e);
+          setOrigin(`${Math.min(100, Math.max(0, x))}%`, `${Math.min(100, Math.max(0, y))}%`);
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+          setOpen(false);
+        });
+      }
+
+      trigger.addEventListener('click', (e) => {
+        // Mouse users already opened it on hover; keep it open while hovering.
+        if (hovering) return;
+        if (e.detail === 0) {
+          setOrigin('50%', '100%'); // keyboard: reveal from the bottom
+        } else {
+          const { x, y } = pointerPos(e);
+          setOrigin(`${x}%`, `${y}%`);
+        }
+        stopAuto();
+        cards.forEach((other) => {
+          if (other === card) return;
+          other.classList.remove('is-open', 'is-auto');
+          other.querySelector('.faq-card__trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        setOpen(!card.classList.contains('is-open'));
+      });
+    });
+  });
+</script>

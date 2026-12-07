@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
-import ContactSection from '../components/ContactSection.astro';
+import ContactModalCta from '../components/ContactModalCta.astro';
 import ServiceDetails from '../components/ServiceDetails.astro';
+import FaqCards from '../components/FaqCards.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -74,11 +75,11 @@ const audiences: Array<[string, string, string]> = [
           <h1 id="clima-hero-title" class="text-4xl lg:text-5xl font-display-lg font-bold text-primary tracking-tight leading-tight">Climatización y refrigeración <span class="text-accent">en Neuquén</span></h1>
           <p class="text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Aire acondicionado y frío comercial: diagnóstico, mantenimiento y reparación.</p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
-            <a class="cta-button-whatsapp bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-md flex items-center justify-center gap-3 transition-all shadow-sm" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén')} target="_blank" rel="noopener noreferrer">
+            <a class="cta-button-whatsapp hero-cta-btn bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-md flex items-center justify-center gap-3 transition-all shadow-sm" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén')} target="_blank" rel="noopener noreferrer">
               <img src={url('/assets/whatsapp.webp')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" />
               <span>Pedir presupuesto por WhatsApp</span>
             </a>
-            <a class="bg-surface-container-lowest border border-outline hover:border-primary hover:bg-surface-container-low transition-colors text-primary px-5 py-3 rounded-lg font-label-md flex items-center justify-center gap-2" href="tel:+5492995064187">Llamar: +54 9 299 506-4187</a>
+            <a class="hero-call-btn" href="tel:+5492995064187"><span class="hero-call-icon" aria-hidden="true"><span class="material-symbols-outlined" aria-hidden="true">call</span></span><span class="sm:whitespace-nowrap">Llamar: +54 9 299 506-4187</span></a>
           </div>
           <div class="flex flex-wrap gap-2">
             <span class="rounded-full border border-outline-variant/60 bg-surface-container px-3 py-1 text-label-sm text-primary">Aire acondicionado</span>
@@ -132,34 +133,18 @@ const audiences: Array<[string, string, string]> = [
     </div>
   </section>
 
-  <section
-    class="py-16 md:py-20 border-b border-outline-variant/60 bg-cover bg-center"
-    style={`background-image: linear-gradient(rgb(249 249 255 / 0.2), rgb(240 243 255 / 0.2)), url('${url('/assets/preguntas_frecuentes.webp')}');`}
-    aria-labelledby="clima-faq-title"
-  >
-    <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <p class="font-label-sm uppercase tracking-wider text-secondary font-bold">Preguntas frecuentes</p>
-        <h2 id="clima-faq-title" class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold mt-1">Dudas frecuentes</h2>
-      </div>
-      <div class="space-y-4">
-        {faqs.map(([question, answer]) => (
-          <details class="bg-surface-container-lowest/90 border border-outline-variant/60 rounded-xl overflow-hidden shadow-sm">
-            <summary class="min-h-11 w-full px-6 py-4 flex items-center justify-between gap-4 text-label-md text-primary cursor-pointer list-none">
-              <span>{question}</span>
-              <span class="material-symbols-outlined text-secondary" aria-hidden="true">expand_more</span>
-            </summary>
-            <div class="px-6 pb-5 text-body-md text-on-surface-variant border-t border-outline-variant/20 pt-3">{answer}</div>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <FaqCards
+    idPrefix="clima"
+    eyebrow="Preguntas frecuentes"
+    title="Dudas frecuentes"
+    items={faqs}
+    icons={['chat', 'fact_check', 'schedule', 'location_on']}
+    backgroundImage={url('/assets/preguntas_frecuentes.webp')}
+  />
 
-  <ContactSection
+  <ContactModalCta
     service="Climatización y Refrigeración"
-    whatsappMessage="Hola SIBJ, necesito presupuesto para Climatización y Refrigeración en Neuquén"
-    background="blueprint"
+    title="¿Tu equipo no enfría como debería?"
   />
   </div>
 </Layout>

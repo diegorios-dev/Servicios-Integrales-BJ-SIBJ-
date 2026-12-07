@@ -1958,3 +1958,65 @@ main:focus {
     transform: none;
   }
 }
+
+/* ---- Hero de servicios: botón de llamada (secundario del de WhatsApp) ---- */
+.hero-cta-btn,
+.hero-call-btn {
+  min-height: 3.25rem;
+  border-radius: 0.5rem !important;
+}
+
+.hero-call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.5rem 0.5rem 0.625rem;
+  border: 1.5px solid rgb(15 33 55 / 22%);
+  background-color: #ffffff;
+  color: #0f2137;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+  box-shadow: 0 1px 2px rgb(15 33 55 / 6%);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.hero-call-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.375rem;
+  background-color: rgb(167 58 0 / 10%);
+  color: #a73a00;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.hero-call-icon .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.hero-call-btn:hover {
+  border-color: #a73a00;
+  background-color: #fffaf7;
+  box-shadow: 0 8px 20px -12px rgb(167 58 0 / 55%);
+  transform: translateY(-1px);
+}
+
+.hero-call-btn:hover .hero-call-icon {
+  background-color: #a73a00;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-call-btn:hover {
+    transform: none;
+  }
+}

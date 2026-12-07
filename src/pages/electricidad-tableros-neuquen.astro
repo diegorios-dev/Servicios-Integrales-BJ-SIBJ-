@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
-import ContactSection from '../components/ContactSection.astro';
+import ContactModalCta from '../components/ContactModalCta.astro';
 import ServiceDetails from '../components/ServiceDetails.astro';
+import FaqCards from '../components/FaqCards.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -72,13 +73,11 @@ const audiences: Array<[string, string, string]> = [
           <h1 id="electricidad-hero-title" class="text-4xl lg:text-5xl font-display-lg font-extrabold text-primary tracking-tight leading-tight mb-5">Electricidad y tableros <span class="text-accent">en Neuquén</span></h1>
           <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mb-8">Diagnóstico, reparación y mantenimiento para que tus instalaciones funcionen con seguridad.</p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10">
-            <a class="cta-button-whatsapp inline-flex items-center justify-center gap-3 bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3.5 rounded-lg font-label-md text-label-md transition-all duration-150 shadow-md active:scale-95" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Electricidad y Tableros en Neuquén')} target="_blank" rel="noopener noreferrer">
+            <a class="cta-button-whatsapp hero-cta-btn inline-flex items-center justify-center gap-3 bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3.5 rounded-lg font-label-md text-label-md transition-all duration-150 shadow-md active:scale-95" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Electricidad y Tableros en Neuquén')} target="_blank" rel="noopener noreferrer">
               <img src={url('/assets/whatsapp.webp')} alt="" aria-hidden="true" class="w-6 h-6 object-contain" width="24" height="24" />
               <span>Pedir presupuesto por WhatsApp</span>
             </a>
-            <a class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary hover:border-primary font-label-md text-label-md transition-all duration-150" href="tel:+5492995064187">
-              <span class="material-symbols-outlined text-base" aria-hidden="true">call</span><span>+54 9 299 506-4187</span>
-            </a>
+            <a class="hero-call-btn" href="tel:+5492995064187"><span class="hero-call-icon" aria-hidden="true"><span class="material-symbols-outlined" aria-hidden="true">call</span></span><span class="sm:whitespace-nowrap">+54 9 299 506-4187</span></a>
           </div>
           <div class="flex flex-wrap gap-2 border-t border-outline-variant/40 pt-5">
             <span class="rounded-full border border-outline-variant/60 bg-surface-container-lowest px-3 py-1 text-label-sm text-primary">Instalaciones</span>
@@ -124,18 +123,18 @@ const audiences: Array<[string, string, string]> = [
   </section>
 
 
-  <section
-    class="py-16 lg:py-24 border-b border-outline-variant/30 bg-cover bg-center"
-    style={`background-image: linear-gradient(rgb(249 249 255 / 0.2), rgb(240 243 255 / 0.2)), url('${url('/assets/preguntas_frecuentes.webp')}');`}
-    aria-labelledby="electricidad-faq-title"
-  >
-    <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin"><div class="text-center max-w-2xl mx-auto mb-12"><p class="text-label-sm uppercase tracking-wider text-secondary font-bold mb-2">Respuestas Técnicas</p><h2 id="electricidad-faq-title" class="text-headline-lg-mobile lg:text-headline-lg font-headline-lg font-bold text-primary tracking-tight">Preguntas frecuentes</h2><p class="text-body-lg font-body-lg text-on-surface-variant mt-2">Aclaraciones sobre metodología, mantenimiento y seguridad eléctrica.</p></div><div class="space-y-4">{faqs.map(([question, answer]) => <details class="group bg-surface-container-lowest/90 border border-outline-variant/60 rounded-xl overflow-hidden shadow-sm"><summary class="w-full px-6 py-4 flex items-center justify-between gap-4 text-label-md text-primary cursor-pointer list-none"><span>{question}</span><span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><div class="px-6 pb-5 text-body-md text-on-surface-variant border-t border-outline-variant/20 pt-3">{answer}</div></details>)}</div></div>
-  </section>
+  <FaqCards
+    idPrefix="electricidad"
+    eyebrow="Respuestas técnicas"
+    title="Preguntas frecuentes"
+    items={faqs}
+    icons={['schema', 'assignment_turned_in', 'bolt', 'location_on']}
+    backgroundImage={url('/assets/preguntas_frecuentes.webp')}
+  />
 
-  <ContactSection
+  <ContactModalCta
     service="Electricidad y Tableros"
-    whatsappMessage="Hola SIBJ, necesito asistencia técnica para Electricidad y Tableros en Neuquén"
-    background="blueprint"
+    title="¿Saltan las térmicas o tenés una falla eléctrica?"
   />
   </div>
 </Layout>

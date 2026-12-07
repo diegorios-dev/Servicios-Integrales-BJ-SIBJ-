@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
-import ContactSection from '../components/ContactSection.astro';
+import ContactModalCta from '../components/ContactModalCta.astro';
 import ServiceDetails from '../components/ServiceDetails.astro';
+import FaqCards from '../components/FaqCards.astro';
 import { getWhatsAppLink, url } from '../data/site';
 
 const services = [
@@ -74,11 +75,11 @@ const audiences: Array<[string, string, string]> = [
           <h1 id="edilicio-hero-title" class="text-4xl lg:text-5xl font-display-lg font-bold text-primary tracking-tight leading-tight">Mantenimiento edilicio <span class="text-accent">en Neuquén</span></h1>
           <p class="text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Reparaciones y tareas preventivas para mantener tus espacios en funcionamiento.</p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
-            <a class="cta-button-whatsapp bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-md flex items-center justify-center gap-3 transition-all shadow-sm" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Mantenimiento Edilicio en Neuquén')} target="_blank" rel="noopener noreferrer">
+            <a class="cta-button-whatsapp hero-cta-btn bg-secondary-container hover:bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-md flex items-center justify-center gap-3 transition-all shadow-sm" href={getWhatsAppLink('Hola SIBJ, necesito presupuesto para Mantenimiento Edilicio en Neuquén')} target="_blank" rel="noopener noreferrer">
               <img src={url('/assets/whatsapp.webp')} alt="" aria-hidden="true" class="w-5 h-5" width="20" height="20" />
               <span>Pedir presupuesto por WhatsApp</span>
             </a>
-            <a class="bg-surface-container-lowest border border-outline hover:border-primary hover:bg-surface-container-low transition-colors text-primary px-5 py-3 rounded-lg font-label-md flex items-center justify-center gap-2" href="tel:+5492995064187"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">phone</span>+54 9 299 506-4187</a>
+            <a class="hero-call-btn" href="tel:+5492995064187"><span class="hero-call-icon" aria-hidden="true"><span class="material-symbols-outlined" aria-hidden="true">call</span></span><span class="sm:whitespace-nowrap">+54 9 299 506-4187</span></a>
           </div>
           <div class="flex flex-wrap gap-2">
             <span class="rounded-full border border-outline-variant/60 bg-surface-container px-3 py-1 text-label-sm text-primary">Preventivo</span>
@@ -114,21 +115,18 @@ const audiences: Array<[string, string, string]> = [
     audiences={audiences}
   />
 
-  <section
-    class="py-16 lg:py-24 border-y border-outline-variant/60 bg-cover bg-center"
-    style={`background-image: linear-gradient(rgb(249 249 255 / 0.2), rgb(240 243 255 / 0.2)), url('${url('/assets/preguntas_frecuentes.webp')}');`}
-    aria-labelledby="edilicio-faq-title"
-  >
-    <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin">
-      <div class="max-w-3xl mb-10"><p class="text-label-lg uppercase tracking-wider text-white">Aclaraciones Operativas</p><h2 id="edilicio-faq-title" class="text-3xl lg:text-4xl font-headline-lg font-bold text-primary mt-2">Preguntas frecuentes</h2><p class="text-body-md text-white mt-2">Respuestas sobre mantenimiento edilicio y planes preventivos.</p></div>
-      <div class="space-y-4">{faqs.map(([question, answer]) => <details class="group bg-surface-container-lowest/90 border border-outline-variant rounded-xl p-5 shadow-sm"><summary class="flex items-center justify-between cursor-pointer list-none text-label-md font-bold text-primary"><span>{question}</span><span class="material-symbols-outlined text-secondary group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><div class="mt-4 pt-4 border-t border-surface-container text-body-md text-on-surface-variant leading-relaxed">{answer}</div></details>)}</div>
-    </div>
-  </section>
+  <FaqCards
+    idPrefix="edilicio"
+    eyebrow="Aclaraciones operativas"
+    title="Preguntas frecuentes"
+    items={faqs}
+    icons={['assignment_turned_in', 'schedule', 'location_on', 'chat']}
+    backgroundImage={url('/assets/preguntas_frecuentes.webp')}
+  />
 
-  <ContactSection
+  <ContactModalCta
     service="Mantenimiento Edilicio"
-    whatsappMessage="Hola SIBJ, necesito asistencia técnica para un servicio edilicio"
-    background="blueprint"
+    title="¿Tu edificio necesita mantenimiento?"
   />
   </div>
 </Layout>

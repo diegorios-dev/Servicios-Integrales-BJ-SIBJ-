@@ -1,0 +1,163 @@
+---
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  /** Servicio de la página: se preselecciona en el formulario del modal. */
+  service: string;
+  /** Frase gancho principal. */
+  title: string;
+  /** Texto de apoyo bajo la frase gancho. */
+  text?: string;
+  /** Texto del botón que abre el modal. */
+  buttonLabel?: string;
+}
+
+const {
+  service,
+  title,
+  text = 'Contanos qué necesitás y te respondemos a la brevedad.',
+  buttonLabel = 'Hacé tu consulta',
+} = Astro.props;
+---
+
+<section class="cta-v-blueprint py-space-2xl" id="contacto" aria-labelledby="contact-cta-title">
+  <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin text-center">
+    <h2 id="contact-cta-title" class="font-headline-lg text-headline-md md:text-headline-lg text-white font-bold">
+      {title}
+    </h2>
+    <p class="font-body-lg text-body-lg text-on-primary-container mt-3">{text}</p>
+    <button
+      type="button"
+      class="cta-button contact-modal-trigger inline-flex items-center justify-center gap-2 rounded-xl px-8 py-4 mt-8 text-lg font-bold"
+      data-contact-modal-open
+      aria-haspopup="dialog"
+      aria-controls="contact-modal"
+    >
+      <span class="material-symbols-outlined text-xl" aria-hidden="true">mail</span>
+      {buttonLabel}
+    </button>
+  </div>
+</section>
+
+<dialog id="contact-modal" class="contact-modal" aria-labelledby="contact-form-title" data-contact-modal data-service={service}>
+  <div class="contact-modal-body">
+    <button type="button" class="contact-modal-close" data-contact-modal-close aria-label="Cerrar formulario">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+    <ContactForm service={service} />
+  </div>
+</dialog>
+
+<script>
+  type SibjTrack = (name: string, params?: Record<string, string>) => void;
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-contact-modal]');
+  if (dialog) {
+    const service = dialog.dataset.service ?? '';
+    const select = dialog.querySelector<HTMLSelectElement>('select[name="servicio"]');
+
+    const open = () => {
+      // Autocompleta el servicio de la página en la que está el usuario.
+      if (select && service && !dialog.open) select.value = service;
+      dialog.showModal();
+      document.documentElement.classList.add('contact-modal-lock');
+      (window as unknown as { sibjTrack?: SibjTrack }).sibjTrack?.('contacto_modal_abierto', {
+        pagina: window.location.pathname,
+        servicio: service,
+      });
+    };
+
+    document.querySelectorAll('[data-contact-modal-open]').forEach((button) => button.addEventListener('click', open));
+    dialog.querySelector('[data-contact-modal-close]')?.addEventListener('click', () => dialog.close());
+    // Clic en el fondo oscuro cierra el modal.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => document.documentElement.classList.remove('contact-modal-lock'));
+
+    // Envío sin JS: FormSubmit vuelve con ?enviado=1 y se muestra la confirmación dentro del modal.
+    if (new URLSearchParams(window.location.search).get('enviado') === '1') open();
+  }
+</script>
+
+<style is:global>
+  /* Botón gancho: naranja de marca (blanco sobre #a73a00 ≈ 6.5:1, AA). */
+  .contact-modal-trigger {
+    border: 1px solid #ea580c;
+    background-color: #a73a00;
+    color: #ffffff;
+    box-shadow: 0 10px 28px -10px rgb(234 88 12 / 65%);
+  }
+
+  .contact-modal-trigger:hover {
+    background-color: #c2410c;
+  }
+
+  .contact-modal {
+    width: min(34rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .contact-modal::backdrop {
+    background: rgb(11 26 44 / 72%);
+    backdrop-filter: blur(3px);
+  }
+
+  .contact-modal-body {
+    position: relative;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    border-radius: 1rem;
+    overscroll-behavior: contain;
+  }
+
+  .contact-modal .contact-form {
+    padding-top: 3.25rem;
+  }
+
+  .contact-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    color: #0f2137;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .contact-modal-close:hover {
+    background-color: rgb(15 33 55 / 8%);
+  }
+
+  .contact-modal[open] {
+    animation: contact-modal-in var(--dur-fast) var(--ease-out);
+  }
+
+  html.contact-modal-lock {
+    overflow: hidden;
+  }
+
+  @keyframes contact-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-modal[open] {
+      animation: none;
+    }
+  }
+</style>
