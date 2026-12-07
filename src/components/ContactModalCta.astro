@@ -155,9 +155,84 @@ const {
     }
   }
 
+  /* Con el modal abierto no se muestran los botones flotantes encima del formulario. */
+  html.contact-modal-lock .fab-dial {
+    display: none;
+  }
+
+  /* ---- Celular: hoja que sube desde abajo, con el botón de envío siempre a mano ---- */
+  @media (max-width: 639px) {
+    .contact-modal {
+      width: 100%;
+      max-height: calc(100dvh - 0.75rem);
+      margin: auto 0 0;
+    }
+
+    .contact-modal-body {
+      max-height: calc(100dvh - 0.75rem);
+      border-radius: 1.25rem 1.25rem 0 0;
+    }
+
+    /* Manija visual de la hoja. */
+    .contact-modal-body::before {
+      content: '';
+      position: absolute;
+      top: 0.5rem;
+      left: 50%;
+      z-index: 1;
+      width: 2.5rem;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgb(15 33 55 / 18%);
+      transform: translateX(-50%);
+    }
+
+    .contact-modal .contact-form {
+      gap: 0.875rem;
+      padding: 1.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+      border: 0;
+      border-radius: 1.25rem 1.25rem 0 0;
+    }
+
+    /* El título deja lugar al botón de cerrar. */
+    .contact-modal #contact-form-title {
+      padding-right: 3rem;
+    }
+
+    .contact-modal-close {
+      top: 0.875rem;
+      right: 0.5rem;
+    }
+
+    .contact-modal .contact-field textarea {
+      min-height: 5.5rem;
+    }
+
+    /* Botón de enviar fijo abajo mientras se completa el formulario. */
+    .contact-modal .contact-form-submit {
+      position: sticky;
+      bottom: calc(0.75rem + env(safe-area-inset-bottom));
+      z-index: 1;
+      min-height: 3.25rem;
+      box-shadow:
+        0 0 0 0.75rem #ffffff,
+        0 -1.25rem 1.25rem 0.75rem rgb(255 255 255 / 90%);
+    }
+
+    .contact-modal[open] {
+      animation: contact-sheet-in 320ms var(--ease-out);
+    }
+  }
+
+  @keyframes contact-sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .contact-modal[open] {
-      animation: none;
+      animation: none !important;
     }
   }
 </style>
