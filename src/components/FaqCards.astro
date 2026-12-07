@@ -435,7 +435,11 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   }
 
   @media (max-width: 767px) {
-    .faq-card__inner { min-height: 13.5rem; }
+    .faq-card__inner { min-height: 11rem; }
+    .faq-card__front { padding: 1.25rem 1.25rem 1rem; gap: 0.75rem; }
+    .faq-card__icon { width: 2.5rem; height: 2.5rem; }
+    .faq-card__question { font-size: 1.0625rem; }
+    .faq-grid { gap: 0.875rem; }
     .faq-card__num, :global(.js) .faq-card__answer-num { font-size: 2.75rem; }
   }
 

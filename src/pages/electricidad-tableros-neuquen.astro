@@ -66,7 +66,7 @@ const audiences: Array<[string, string, string]> = [
     </div>
   </nav>
 
-  <section class="relative bg-surface bg-cover bg-center bg-no-repeat py-20 lg:py-28 border-b border-outline-variant/30" style={`background-image: url('${url('/assets/fondo_electricidad.webp')}');`} aria-labelledby="electricidad-hero-title">
+  <section class="relative bg-surface bg-cover bg-center bg-no-repeat py-20 lg:py-28 border-b border-outline-variant/30" style={`--hero-bg: url('${url('/assets/fondo_electricidad.webp')}'); background-image: var(--hero-bg);`} aria-labelledby="electricidad-hero-title">
     <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div class="lg:col-span-7 flex flex-col items-start">
